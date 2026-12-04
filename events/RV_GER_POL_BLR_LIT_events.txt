@@ -1,0 +1,220 @@
+add_namespace = RV_GER
+add_namespace = RV_POL
+add_namespace = RV_BLR
+add_namespace = RV_LIT
+
+country_event = {
+    id = RV_GER.1
+    title = RV_GER.1.t
+    desc = RV_GER.1.d
+    is_triggered_only = yes
+    option = { name = RV_GER.1.a add_political_power = 50 if = { limit = { exists = BLR } BLR = { add_opinion_modifier = { target = GER modifier = improve_relation } } } }
+}
+country_event = {
+    id = RV_GER.2
+    title = RV_GER.2.t
+    desc = RV_GER.2.d
+    is_triggered_only = yes
+    option = {
+        name = RV_GER.2.a
+        add_war_support = 0.10
+        every_country = { limit = { OR = { tag = POL tag = LIT tag = BLR } } add_opinion_modifier = { target = GER modifier = antagonize } }
+    }
+}
+
+country_event = {
+    id = RV_POL.1
+    title = RV_POL.1.t
+    desc = RV_POL.1.d
+    is_triggered_only = yes
+    option = { name = RV_POL.1.a add_stability = 0.03 set_country_flag = RV_POL_problems_open }
+}
+country_event = {
+    id = RV_POL.2
+    title = RV_POL.2.t
+    desc = RV_POL.2.d
+    is_triggered_only = yes
+    option = {
+        name = RV_POL.2.a
+        trigger = { has_country_flag = RV_POL_problems_open }
+        add_stability = 0.02 add_political_power = 25
+    }
+    option = {
+        name = RV_POL.2.b
+        add_stability = -0.05 set_country_flag = RV_POL_lithuanian_economy_failed
+    }
+}
+country_event = {
+    id = RV_POL.3
+    title = RV_POL.3.t
+    desc = RV_POL.3.d
+    is_triggered_only = yes
+    option = { name = RV_POL.3.a add_political_power = 25 add_stability = 0.02 }
+    option = { name = RV_POL.3.b add_stability = -0.05 }
+}
+country_event = {
+    id = RV_POL.4
+    title = RV_POL.4.t
+    desc = RV_POL.4.d
+    is_triggered_only = yes
+    option = {
+        name = RV_POL.4.a
+        add_ideas = RV_POL_Economic_Reform
+        set_country_flag = RV_POL_industry_success
+        add_stability = 0.03
+    }
+    option = { name = RV_POL.4.b add_stability = -0.07 clr_country_flag = RV_POL_industry_success }
+}
+country_event = {
+    id = RV_POL.5
+    title = RV_POL.5.t
+    desc = RV_POL.5.d
+    is_triggered_only = yes
+    option = { name = RV_POL.5.a add_stability = 0.03 add_political_power = 25 }
+    option = { name = RV_POL.5.b add_stability = -0.05 }
+}
+country_event = {
+    id = RV_POL.6
+    title = RV_POL.6.t
+    desc = RV_POL.6.d
+    is_triggered_only = yes
+    option = { name = RV_POL.6.a add_stability = 0.03 }
+    option = { name = RV_POL.6.b add_stability = -0.06 }
+}
+country_event = {
+    id = RV_POL.7
+    title = RV_POL.7.t
+    desc = RV_POL.7.d
+    is_triggered_only = yes
+    option = {
+        name = RV_POL.7.a
+        set_country_flag = RV_POL_silesia_success
+        add_political_power = 35
+    }
+    option = { name = RV_POL.7.b clr_country_flag = RV_POL_silesia_success add_stability = -0.08 }
+}
+
+country_event = {
+    id = RV_BLR.1
+    title = RV_BLR.1.t
+    desc = RV_BLR.1.d
+    is_triggered_only = yes
+    option = { name = RV_BLR.1.a add_stability = 0.05 add_political_power = 25 }
+}
+country_event = {
+    id = RV_BLR.2
+    title = RV_BLR.2.t
+    desc = RV_BLR.2.d
+    is_triggered_only = yes
+    option = { name = RV_BLR.2.a add_war_support = 0.05 }
+    option = { name = RV_BLR.2.b add_stability = -0.05 set_country_flag = RV_BLR_border_concession }
+}
+country_event = {
+    id = RV_BLR.3
+    title = RV_BLR.3.t
+    desc = RV_BLR.3.d
+    is_triggered_only = yes
+    option = { name = RV_BLR.3.a set_country_flag = RV_BLR_elections_cancelled add_stability = -0.05 }
+}
+country_event = {
+    id = RV_BLR.4
+    title = RV_BLR.4.t
+    desc = RV_BLR.4.d
+    is_triggered_only = yes
+    option = {
+        name = RV_BLR.4.a
+        load_focus_tree = { tree = RV_BLR_martial_tree }
+        set_country_flag = RV_BLR_martial_path
+        add_stability = -0.05
+    }
+}
+country_event = {
+    id = RV_BLR.5
+    title = RV_BLR.5.t
+    desc = RV_BLR.5.d
+    is_triggered_only = yes
+    option = { name = RV_BLR.5.a add_war_support = 0.10 add_political_power = 50 }
+}
+
+country_event = {
+    id = RV_LIT.1
+    title = RV_LIT.1.t
+    desc = RV_LIT.1.d
+    is_triggered_only = yes
+    option = { name = RV_LIT.1.a add_stability = -0.03 }
+}
+country_event = {
+    id = RV_LIT.2
+    title = RV_LIT.2.t
+    desc = RV_LIT.2.d
+    is_triggered_only = yes
+    option = {
+        name = RV_LIT.2.a
+        set_country_flag = RV_LIT_election_choice_open
+        country_event = { id = RV_LIT.9 days = 3 }
+    }
+}
+country_event = {
+    id = RV_LIT.3
+    title = RV_LIT.3.t
+    desc = RV_LIT.3.d
+    is_triggered_only = yes
+    option = { name = RV_LIT.3.a set_country_flag = RV_LIT_election_approved clr_country_flag = RV_LIT_election_refused }
+}
+country_event = {
+    id = RV_LIT.4
+    title = RV_LIT.4.t
+    desc = RV_LIT.4.d
+    is_triggered_only = yes
+    option = { name = RV_LIT.4.a set_country_flag = RV_LIT_election_refused clr_country_flag = RV_LIT_election_approved }
+}
+country_event = {
+    id = RV_LIT.5
+    title = RV_LIT.5.t
+    desc = RV_LIT.5.d
+    is_triggered_only = yes
+    option = { name = RV_LIT.5.a load_focus_tree = { tree = RV_LIT_crisis_tree } set_country_flag = RV_LIT_crisis_started }
+}
+country_event = {
+    id = RV_LIT.6
+    title = RV_LIT.6.t
+    desc = RV_LIT.6.d
+    is_triggered_only = yes
+    option = {
+        name = RV_LIT.6.a
+        trigger = { exists = POL }
+        load_focus_tree = { tree = RV_LIT_independence_tree }
+        set_country_flag = RV_LIT_independence_chosen
+        add_war_support = 0.10
+    }
+    option = {
+        name = RV_LIT.6.b
+        trigger = { exists = POL }
+        set_country_flag = RV_LIT_governorate_chosen
+        country_event = { id = RV_LIT.10 days = 1 }
+    }
+}
+country_event = {
+    id = RV_LIT.9
+    title = RV_LIT.9.t
+    desc = RV_LIT.9.d
+    is_triggered_only = yes
+    option = { name = RV_LIT.9.a set_country_flag = RV_LIT_election_approved }
+}
+country_event = {
+    id = RV_LIT.10
+    title = RV_LIT.10.t
+    desc = RV_LIT.10.d
+    is_triggered_only = yes
+    option = { name = RV_LIT.10.a add_opinion_modifier = { target = GER modifier = improve_relation } add_war_support = 0.05 }
+}
+country_event = {
+    id = RV_LIT.11
+    title = RV_LIT.11.t
+    desc = RV_LIT.11.d
+    is_triggered_only = yes
+    option = {
+        name = RV_LIT.11.a
+        if = { limit = { exists = POL } declare_war_on = { target = POL type = annex_everything } }
+    }
+}

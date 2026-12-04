@@ -1,0 +1,16 @@
+add_namespace = rv_news
+
+# 예시: 의회 도입 뉴스 (다른 이벤트에서 호출하거나 조건 추가)
+news_event = {
+	id = rv_news.1
+	title = rv_news.1.t
+	desc = rv_news.1.d
+	picture = GFX_news_event_rv_template
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = rv_news.1.a
+	}
+}

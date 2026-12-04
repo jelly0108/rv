@@ -1,0 +1,130 @@
+add_namespace = rv_soviet
+
+country_event = {
+	id = rv_soviet.1
+	title = rv_soviet.1.t
+	desc = rv_soviet.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		date > 1936.1.1
+	}
+	mean_time_to_happen = { days = 1 }
+	option = {
+		name = rv_soviet.1.a
+		set_country_flag = sov_armistice_done
+		complete_national_focus = SOV_after_armistice
+	}
+}
+
+country_event = {
+	id = rv_soviet.2
+	title = rv_soviet.2.t
+	desc = rv_soviet.2.d
+	picture = GFX_report_event_soviet_purge
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = sov_armistice_done
+		date > 1936.3.1
+	}
+	mean_time_to_happen = { days = 5 }
+	option = {
+		name = rv_soviet.2.a
+		set_country_flag = sov_lenin_dead
+		complete_national_focus = SOV_lenin_dies
+		country_event = { id = rv_soviet.3 days = 1 }
+	}
+}
+
+country_event = {
+	id = rv_soviet.3
+	title = rv_soviet.3.t
+	desc = rv_soviet.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rv_soviet.3.a
+		set_country_flag = sov_emergency_gov
+		complete_national_focus = SOV_emergency_gov
+		country_event = { id = rv_soviet.4 days = 1 }
+	}
+}
+
+country_event = {
+	id = rv_soviet.4
+	title = rv_soviet.4.t
+	desc = rv_soviet.4.d
+	picture = GFX_report_event_generic_speech
+	is_triggered_only = yes
+	option = {
+		name = rv_soviet.4.a
+		set_country_flag = sov_recovery_plan
+		complete_national_focus = SOV_recovery_plan
+		country_event = { id = rv_soviet.5 days = 3 }
+	}
+}
+
+# 트로츠키 봉기 = 초반 내전 선택 (트로츠키 vs 스탈린)
+country_event = {
+	id = rv_soviet.5
+	title = rv_soviet.5.t
+	desc = rv_soviet.5.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = rv_soviet.5.a
+		set_country_flag = sov_trotsky_uprising
+		set_country_flag = sov_play_stalin
+		complete_national_focus = SOV_trotsky_uprising
+		# 간단 처리: 즉시 스탈린 측 승리로 통일 (실제 내전 태그 분리 시 확장)
+		set_country_flag = sov_civil_war_over
+		add_stability = -0.10
+		custom_effect_tooltip = SOV_tt_crush_uprising
+	}
+	option = {
+		name = rv_soviet.5.b
+		set_country_flag = sov_trotsky_uprising
+		set_country_flag = sov_play_trotsky
+		complete_national_focus = SOV_trotsky_uprising
+		set_country_flag = sov_civil_war_over
+		add_stability = -0.10
+		custom_effect_tooltip = SOV_tt_play_trotsky
+	}
+}
+
+# 통일 이후 쿠데타 이벤트 (중점 연동 보조)
+country_event = {
+	id = rv_soviet.6
+	title = rv_soviet.6.t
+	desc = rv_soviet.6.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = rv_soviet.6.a
+		add_political_power = -50
+		custom_effect_tooltip = SOV_tt_tukhachevsky_coup
+	}
+}
+
+country_event = {
+	id = rv_soviet.10
+	title = rv_soviet.10.t
+	desc = rv_soviet.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rv_soviet.10.a
+		ai_chance = { factor = 70 }
+		SOV = {
+			transfer_state = 78
+			transfer_state = 79
+		}
+	}
+	option = {
+		name = rv_soviet.10.b
+		ai_chance = { factor = 30 }
+		SOV = { create_wargoal = { type = take_state target = ROM } }
+	}
+}

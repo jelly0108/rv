@@ -1,0 +1,119 @@
+add_namespace = rv_russia
+
+# 도망간 케렌스키
+country_event = {
+	id = rv_russia.1
+	title = rv_russia.1.t
+	desc = rv_russia.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rv_russia.1.a
+		add_political_power = 25
+		add_stability = 0.02
+	}
+}
+
+# 다음날 아침 (공화파 승리)
+country_event = {
+	id = rv_russia.2
+	title = rv_russia.2.t
+	desc = rv_russia.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = rv_russia.2.a
+		add_political_power = 50
+	}
+}
+
+# 케렌스키 연설
+country_event = {
+	id = rv_russia.3
+	title = rv_russia.3.t
+	desc = rv_russia.3.d
+	picture = GFX_report_event_generic_speech
+	is_triggered_only = yes
+	option = {
+		name = rv_russia.3.a
+		add_stability = 0.03
+	}
+}
+
+# 드미트리의 어느날
+country_event = {
+	id = rv_russia.4
+	title = rv_russia.4.t
+	desc = rv_russia.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rv_russia.4.a
+		add_political_power = 30
+	}
+}
+
+# 차르 선택
+country_event = {
+	id = rv_russia.5
+	title = rv_russia.5.t
+	desc = rv_russia.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rv_russia.5.a
+		set_country_flag = rv_choose_kirill
+		custom_effect_tooltip = RVR_tt_kirill
+	}
+	option = {
+		name = rv_russia.5.b
+		set_country_flag = rv_choose_dmitri
+		custom_effect_tooltip = RVR_tt_dmitri
+	}
+	option = {
+		name = rv_russia.5.c
+		trigger = {
+			fascism > 0.49
+		}
+		set_country_flag = rv_choose_deadlock
+		country_event = { id = rv_russia.6 hours = 12 }
+	}
+}
+
+# 니콜라이가 살아있다
+country_event = {
+	id = rv_russia.6
+	title = rv_russia.6.t
+	desc = rv_russia.6.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+	option = {
+		name = rv_russia.6.a
+		set_country_flag = rv_nicholas_alive
+		custom_effect_tooltip = RVR_tt_nicholas
+	}
+}
+
+# 사빈코프 쿠데타 (1936.1.27 스케줄용)
+country_event = {
+	id = rv_russia.10
+	title = rv_russia.10.t
+	desc = rv_russia.10.d
+	picture = GFX_report_event_generic_military_parade
+	fire_only_once = yes
+	trigger = {
+		tag = RVR
+		date > 1936.1.26
+		date < 1936.1.29
+		has_country_leader = { character = RUS_alexander_kerensky ruling_only = yes }
+	}
+	mean_time_to_happen = { days = 1 }
+	option = {
+		name = rv_russia.10.a
+		# 사빈코프 지도자 교체는 캐릭터 정의에 맞게 유저 모드에서 연결
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_popularity = { ideology = fascism popularity = 0.25 }
+		set_country_flag = rv_savinkov_coup_done
+		custom_effect_tooltip = RVR_tt_savinkov_coup
+	}
+}

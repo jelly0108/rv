@@ -1,0 +1,73 @@
+add_namespace = jap_cw
+
+country_event = {
+	id = jap_cw.1
+	title = jap_cw.1.t
+	desc = jap_cw.1.d
+	picture = GFX_report_event_japanese_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# 천황파
+	option = {
+		name = jap_cw.1.a
+		trigger = { has_country_flag = JAP_path_hirohito }
+		set_country_flag = JAP_cw_emperor_win
+		set_politics = { ruling_party = monarchism elections_allowed = no }
+		add_popularity = { ideology = monarchism popularity = 0.20 }
+		start_civil_war = {
+			ruling_party = fascism
+			ideology = fascism
+			size = 0.35
+			keep_unit_leaders_trigger = { always = yes }
+		}
+		add_stability = -0.15
+		add_war_support = 0.10
+		load_focus_tree = japan_empire_post_cw
+	}
+	# 공화파
+	option = {
+		name = jap_cw.1.b
+		trigger = { has_country_flag = JAP_path_commune }
+		set_country_flag = JAP_cw_republic_win
+		set_politics = { ruling_party = communism elections_allowed = no }
+		add_popularity = { ideology = communism popularity = 0.25 }
+		start_civil_war = {
+			ruling_party = fascism
+			ideology = fascism
+			size = 0.30
+			keep_unit_leaders_trigger = { always = yes }
+		}
+		add_stability = -0.15
+		load_focus_tree = japan_republic_tree
+	}
+	# 군부파
+	option = {
+		name = jap_cw.1.c
+		trigger = { has_country_flag = JAP_path_militarism }
+		set_country_flag = JAP_cw_military_win
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_popularity = { ideology = fascism popularity = 0.25 }
+		start_civil_war = {
+			ruling_party = democratic
+			ideology = democratic
+			size = 0.30
+			keep_unit_leaders_trigger = { always = yes }
+		}
+		add_stability = -0.15
+		load_focus_tree = japan_military_tree
+	}
+	option = {
+		name = jap_cw.1.d
+		trigger = {
+			NOT = { has_country_flag = JAP_path_hirohito }
+			NOT = { has_country_flag = JAP_path_commune }
+			NOT = { has_country_flag = JAP_path_militarism }
+		}
+		start_civil_war = {
+			ideology = fascism
+			size = 0.40
+		}
+		add_stability = -0.20
+	}
+}

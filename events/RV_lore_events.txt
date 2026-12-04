@@ -1,0 +1,120 @@
+add_namespace = RVLORE
+
+country_event = {
+    id = RVLORE.1
+    title = RVLORE.1.t
+    desc = RVLORE.1.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.next
+        country_event = { id = RVLORE.2 }
+    }
+}
+
+country_event = {
+    id = RVLORE.2
+    title = RVLORE.2.t
+    desc = RVLORE.2.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.end
+    }
+}
+
+
+country_event = {
+    id = RVLORE.3
+    title = RVLORE.3.t
+    desc = RVLORE.3.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.next
+        country_event = { id = RVLORE.4 }
+    }
+}
+
+country_event = {
+    id = RVLORE.4
+    title = RVLORE.4.t
+    desc = RVLORE.4.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.end
+    }
+}
+
+
+country_event = {
+    id = RVLORE.5
+    title = RVLORE.5.t
+    desc = RVLORE.5.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.next
+        country_event = { id = RVLORE.6 }
+    }
+}
+
+country_event = {
+    id = RVLORE.6
+    title = RVLORE.6.t
+    desc = RVLORE.6.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.end
+    }
+}
+
+
+country_event = {
+    id = RVLORE.7
+    title = RVLORE.7.t
+    desc = RVLORE.7.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.next
+        country_event = { id = RVLORE.8 }
+    }
+}
+
+country_event = {
+    id = RVLORE.8
+    title = RVLORE.8.t
+    desc = RVLORE.8.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.end
+    }
+}
+
+
+country_event = {
+    id = RVLORE.9
+    title = RVLORE.9.t
+    desc = RVLORE.9.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.next
+        country_event = { id = RVLORE.10 }
+    }
+}
+
+country_event = {
+    id = RVLORE.10
+    title = RVLORE.10.t
+    desc = RVLORE.10.d
+    is_triggered_only = yes
+
+    option = {
+        name = RVLORE.end
+    }
+}

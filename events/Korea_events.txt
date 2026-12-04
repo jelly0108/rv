@@ -1,0 +1,145 @@
+add_namespace = korea_events
+
+# 3월 사건
+country_event = {
+	id = korea_events.1
+	title = korea_events.1.t
+	desc = korea_events.1.d
+	picture = GFX_report_event_korea_march
+
+	is_triggered_only = yes
+
+	option = {
+		name = korea_events.1.a
+		000
+	}
+}
+
+# 덕수궁의 아침
+country_event = {
+	id = korea_events.2
+	title = korea_events.2.t
+	desc = korea_events.2.d
+	picture = GFX_report_event_deoksugung
+
+	is_triggered_only = yes
+
+	option = {
+		name = korea_events.2.a
+		000
+	}
+}
+
+add_namespace = korea_expansion_events
+
+# 1. 만주 정복 및 분할
+country_event = {
+	id = korea_expansion_events.1
+	title = korea_expansion_events.1.t
+	desc = korea_expansion_events.1.d
+	picture = GFX_report_event_korea_march
+
+	is_triggered_only = yes
+
+	option = {
+		name = korea_expansion_events.1.a
+		
+		MAN = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 525 # 남만주
+						state = 328 # 다롄/관동주
+						state = 714 # 간도/고구려 영토
+					}
+				}
+				KOR = {
+					transfer_state = PREV
+					add_state_core = PREV
+				}
+			}
+			every_owned_state = {
+				limit = {
+					NOT = { state = 525 }
+					NOT = { state = 328 }
+					NOT = { state = 714 }
+				}
+				SOV = {
+					transfer_state = PREV
+				}
+			}
+		}
+	}
+}
+
+# 2. 몽골 정복 및 분할
+country_event = {
+	id = korea_expansion_events.2
+	title = korea_expansion_events.2.t
+	desc = korea_expansion_events.2.d
+	picture = GFX_report_event_korea_march
+
+	is_triggered_only = yes
+
+	option = {
+		name = korea_expansion_events.2.a
+		
+		MON = {
+			every_owned_state = {
+				limit = {
+					state = 803 # 외몽골 일부/동몽골
+				}
+				KOR = {
+					transfer_state = PREV
+					add_state_core = PREV
+				}
+			}
+			every_owned_state = {
+				limit = {
+					NOT = { state = 803 }
+				}
+				SOV = {
+					transfer_state = PREV
+				}
+			}
+		}
+	}
+}
+
+# 3. 북양정부(산서) 정복 및 베이징 코앞 영토 획득
+country_event = {
+	id = korea_expansion_events.3
+	title = korea_expansion_events.3.t
+	desc = korea_expansion_events.3.d
+	picture = GFX_report_event_korea_march
+
+	is_triggered_only = yes
+
+	option = {
+		name = korea_expansion_events.3.a
+		
+		SHX = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 609 # 찰하얼 (베이징 북부 관문)
+						state = 612 # 차하르 인근
+					}
+				}
+				KOR = {
+					transfer_state = PREV
+					add_state_core = PREV
+				}
+			}
+			every_owned_state = {
+				limit = {
+					NOT = { state = 609 }
+					NOT = { state = 612 }
+				}
+				CHI = {
+					transfer_state = PREV
+				}
+			}
+		}
+	}
+}

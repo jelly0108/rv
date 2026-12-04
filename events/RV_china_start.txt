@@ -1,0 +1,43 @@
+add_namespace = rv_china
+
+country_event = {
+	id = rv_china.1
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		# 북양 NGU
+		608 = { transfer_state_to = NGU }
+		614 = { transfer_state_to = NGU }
+		615 = { transfer_state_to = NGU }
+		597 = { transfer_state_to = NGU }
+		616 = { transfer_state_to = NGU }
+		604 = { transfer_state_to = NGU }
+		NGU = {
+			add_state_core = 608
+			add_state_core = 614
+			add_state_core = 615
+			add_state_core = 597
+			add_state_core = 616
+			add_state_core = 604
+			set_capital = 608
+		}
+		# 광저우 GGO
+		592 = { transfer_state_to = GGO }
+		593 = { transfer_state_to = GGO }
+		594 = { transfer_state_to = GGO }
+		325 = { transfer_state_to = GGO }
+		GGO = {
+			add_state_core = 592
+			add_state_core = 593
+			add_state_core = 594
+			add_state_core = 325
+			set_capital = 592
+		}
+		CHI = {
+			set_capital = 613
+		}
+	}
+	option = { name = rv_china.1.a }
+}

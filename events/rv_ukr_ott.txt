@@ -1,0 +1,122 @@
+add_namespace = rv_ukr
+add_namespace = rv_tur
+
+# 공화파 분쟁
+country_event = {
+	id = rv_ukr.1
+	title = rv_ukr.1.t
+	desc = rv_ukr.1.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	option = {
+		name = rv_ukr.1.a
+		add_stability = -0.02
+	}
+}
+
+# 헤트만 연설
+country_event = {
+	id = rv_ukr.2
+	title = rv_ukr.2.t
+	desc = rv_ukr.2.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = rv_ukr.2.a
+		add_political_power = 25
+	}
+}
+
+# 쿠르드 민족 분쟁
+country_event = {
+	id = rv_tur.1
+	title = rv_tur.1.t
+	desc = rv_tur.1.d
+	picture = GFX_report_event_generic_civil_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = rv_tur.1.a
+		add_stability = -0.05
+		add_war_support = 0.03
+		if = {
+			limit = { country_exists = KUR }
+			add_opinion_modifier = {
+				target = KUR
+				modifier = large_decrease
+			}
+		}
+	}
+	option = {
+		name = rv_tur.1.b
+		add_political_power = -50
+		add_stability = 0.03
+	}
+}
+
+# 프랑스에게 내정 간섭 금지 요구
+country_event = {
+	id = rv_tur.2
+	title = rv_tur.2.t
+	desc = rv_tur.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = rv_tur.2.a
+		ai_chance = { factor = 40 }
+		TUR = {
+			country_event = { id = rv_tur.3 days = 2 }
+			add_opinion_modifier = {
+				target = FRA
+				modifier = large_increase
+			}
+		}
+		add_political_power = -25
+	}
+	option = {
+		name = rv_tur.2.b
+		ai_chance = { factor = 60 }
+		TUR = {
+			country_event = { id = rv_tur.4 days = 2 }
+		}
+		add_political_power = 10
+	}
+}
+
+# 프랑스 수락
+country_event = {
+	id = rv_tur.3
+	title = rv_tur.3.t
+	desc = rv_tur.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rv_tur.3.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+# 프랑스 거부
+country_event = {
+	id = rv_tur.4
+	title = rv_tur.4.t
+	desc = rv_tur.4.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+	option = {
+		name = rv_tur.4.a
+		add_war_support = 0.05
+		add_opinion_modifier = {
+			target = FRA
+			modifier = large_decrease
+		}
+	}
+}
