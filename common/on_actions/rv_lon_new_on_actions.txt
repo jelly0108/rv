@@ -1,0 +1,130 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			rv_lon_init = yes
+			# 회원국 자동 가입
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = FRA
+						tag = HOL
+						tag = BEL
+						tag = LUX
+						tag = SWI
+						tag = POR
+						tag = POL
+						tag = NOR
+						tag = SWE
+						tag = GRE
+						tag = LIB
+						tag = SAF
+						tag = PER
+						tag = CHI
+						tag = SIA
+						tag = AST
+						tag = NZL
+						tag = CAN
+						tag = RAJ
+						tag = CUB
+						tag = BOL
+						tag = PAN
+						tag = COL
+						tag = URG
+						tag = YUG
+						tag = ARG
+						tag = SPR
+						tag = ITA
+						tag = ROM
+						tag = GUA
+						tag = ELS
+						tag = HON
+						tag = NIC
+						tag = HAI
+						tag = PRU
+						tag = VEN
+						tag = PAR
+						tag = CHL
+						tag = DEN
+						tag = CZE
+						tag = ALB
+						tag = IRE
+						tag = FIN
+						tag = EST
+						tag = LAT
+						tag = LIT
+						tag = BUL
+						tag = TUR
+						tag = ETH
+						tag = MEX
+						tag = ECU
+						tag = DOM
+						tag = AUS
+						tag = HUN
+						tag = SOV
+						tag = AFG
+						tag = IRQ
+						tag = RVR
+					}
+				}
+				rv_lon_join_member = yes
+			}
+		}
+	}
+
+	# 전쟁 선포 시 중재 타이머
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rv_lon_active
+					OR = {
+						has_country_flag = rv_lon_member
+						FROM = { has_country_flag = rv_lon_member }
+					}
+				}
+				ROOT = { rv_lon_register_war = yes }
+				FROM = {
+					if = {
+						limit = { has_country_flag = rv_lon_member }
+						rv_lon_register_war = yes
+					}
+				}
+			}
+		}
+	}
+
+	# 매일: 50일 타이머 만료 시 실패 처리
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rv_lon_active
+					has_country_flag = rv_lon_needs_mediation
+					has_war = yes
+					NOT = { has_country_flag = rv_lon_war_timer }
+				}
+				# 플래그 days 만료됨 → 중재 실패
+				rv_lon_fail_mediation = yes
+				clr_country_flag = rv_lon_needs_mediation
+			}
+			# 전쟁 끝났으면 타이머 정리
+			if = {
+				limit = {
+					has_country_flag = rv_lon_needs_mediation
+					has_war = no
+				}
+				rv_lon_clear_war_timer = yes
+			}
+		}
+	}
+
+	on_peace = {
+		effect = {
+			if = {
+				limit = { has_country_flag = rv_lon_needs_mediation }
+				rv_lon_clear_war_timer = yes
+			}
+		}
+	}
+}

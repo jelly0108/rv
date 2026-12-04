@@ -1,0 +1,41 @@
+characters = {
+	KOR_ahn_hosang = {
+		name = KOR_ahn_hosang
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_kor_ahn_hosang"
+			}
+		}
+		country_leader = {
+			ideology = authoritarian
+			expire = "1965.1.1"
+			desc = POLITICS_AHN_HOSANG_DESC
+			traits = { }
+		}
+	}
+
+	KOR_yi_kang = {
+		name = KOR_yi_kang
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_kor_yi_kang"
+			}
+		}
+		country_leader = {
+			ideology = monarchism
+			expire = "1955.1.1"
+			desc = POLITICS_YI_KANG_DESC
+			traits = { }
+		}
+	}
+
+	KOR_seo_jaepil = {
+		name = KOR_seo_jaepil
+		country_leader = {
+			ideology = social_democracy
+			expire = "1951.1.1"
+			desc = POLITICS_SEO_JAEPIL_DESC
+			traits = { }
+		}
+	}
+}

@@ -1,0 +1,7 @@
+RVR = { color = rgb { 50 100 180 } color_ui = rgb { 60 110 190 } }
+ASI = { color = rgb { 200 170 60 } color_ui = rgb { 210 180 70 } }
+NGU = { color = rgb { 40 90 140 } color_ui = rgb { 50 100 150 } }
+GGO = { color = rgb { 30 120 80 } color_ui = rgb { 40 130 90 } }
+JAR = { color = rgb { 180 40 40 } color_ui = rgb { 190 50 50 } }
+JAA = { color = rgb { 90 70 50 } color_ui = rgb { 100 80 60 } }
+KOR = { color = rgb { 40 80 160 } color_ui = rgb { 50 90 170 } }

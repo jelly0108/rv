@@ -1,0 +1,710 @@
+focus_tree = {
+	id = japan_civil_war_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = JAP
+			NOT = { has_country_flag = JAP_cw_emperor_win }
+			NOT = { has_country_flag = JAP_cw_republic_win }
+			NOT = { has_country_flag = JAP_cw_military_win }
+		}
+	}
+	default = no
+
+	# ============================================================
+	# 초반 — 군부의 종말
+	# ============================================================
+	focus = {
+		id = JAP_end_of_gunbu
+		icon = GFX_goal_generic_military_deal
+		x = 10
+		y = 0
+		cost = 8
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			add_war_support = -0.05
+		}
+	}
+	focus = {
+		id = JAP_new_order
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = JAP_end_of_gunbu }
+		x = 10
+		y = 1
+		cost = 8
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.08
+		}
+	}
+
+	# --- 세 파벌 (베타적) ---
+	focus = {
+		id = JAP_extremist_faction
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = JAP_new_order }
+		mutually_exclusive = {
+			focus = JAP_republican_faction
+			focus = JAP_imperial_faction
+		}
+		x = 6
+		y = 2
+		cost = 7
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = JAP_republican_faction
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = JAP_new_order }
+		mutually_exclusive = {
+			focus = JAP_extremist_faction
+			focus = JAP_imperial_faction
+		}
+		x = 10
+		y = 2
+		cost = 7
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = JAP_imperial_faction
+		icon = GFX_focus_generic_monarchy_2
+		prerequisite = { focus = JAP_new_order }
+		mutually_exclusive = {
+			focus = JAP_extremist_faction
+			focus = JAP_republican_faction
+		}
+		x = 14
+		y = 2
+		cost = 7
+		completion_reward = {
+			add_popularity = { ideology = monarchism popularity = 0.10 }
+			add_stability = 0.05
+		}
+	}
+
+	# --- 군부파 ---
+	focus = {
+		id = JAP_revanchism
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = JAP_extremist_faction }
+		x = 6
+		y = 4
+		cost = 7
+		completion_reward = {
+			add_war_support = 0.08
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = JAP_fascist_agitation
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = JAP_revanchism }
+		x = 6
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.12 }
+			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = JAP_militarism
+		icon = GFX_goal_generic_axis_build_infantry
+		prerequisite = { focus = JAP_fascist_agitation }
+		x = 6
+		y = 6
+		cost = 10
+		completion_reward = {
+			set_country_flag = JAP_path_militarism
+			add_ideas = JAP_militarism_idea
+			add_war_support = 0.10
+		}
+	}
+
+	# --- 공화파 ---
+	focus = {
+		id = JAP_establish_republic
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = JAP_republican_faction }
+		x = 10
+		y = 4
+		cost = 8
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = JAP_spread_socialism
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = JAP_establish_republic }
+		x = 10
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = JAP_commune
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = JAP_spread_socialism }
+		x = 10
+		y = 6
+		cost = 10
+		completion_reward = {
+			set_country_flag = JAP_path_commune
+			add_ideas = JAP_commune_idea
+			add_popularity = { ideology = communism popularity = 0.10 }
+		}
+	}
+
+	# --- 천황파 ---
+	focus = {
+		id = JAP_royal_party
+		icon = GFX_focus_rom_royal_dictatorship
+		prerequisite = { focus = JAP_imperial_faction }
+		x = 14
+		y = 4
+		cost = 7
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = JAP_prepare_law_reform
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = JAP_royal_party }
+		x = 14
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = JAP_hirohito_politics
+		icon = GFX_focus_generic_monarchy_2
+		prerequisite = { focus = JAP_prepare_law_reform }
+		x = 14
+		y = 6
+		cost = 10
+		completion_reward = {
+			set_country_flag = JAP_path_hirohito
+			add_ideas = JAP_showa_idea
+			add_stability = 0.08
+		}
+	}
+
+	# --- 일본 내전 ---
+	focus = {
+		id = JAP_civil_war_focus
+		icon = GFX_focus_generic_strike_at_democracy
+                prerequisite = {
+                    OR = {
+                        focus = JAP_commune
+                        focus =  JAP_militarism
+                        focus =  JAP_hirohito_politics
+		x = 10
+		y = 7
+		cost = 5
+		completion_reward = {
+			country_event = { id = jap_cw.1 }
+			custom_effect_tooltip = JAP_tt_civil_war
+		}
+	}
+}
+
+# 천황파 승리 후 트리 (JAP 유지)
+focus_tree = {
+	id = japan_empire_post_cw
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = JAP
+			has_country_flag = JAP_cw_emperor_win
+		}
+	}
+	default = no
+
+	focus = {
+		id = JAP_japanese_monarchy
+		icon = GFX_focus_generic_monarchy_2
+		x = 8
+		y = 0
+		cost = 8
+		completion_reward = {
+			set_politics = { ruling_party = monarchism elections_allowed = no }
+			add_popularity = { ideology = monarchism popularity = 0.15 }
+		}
+	}
+	focus = {
+		id = JAP_showa_restoration
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = JAP_japanese_monarchy }
+		x = 8
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = JAP_crush_gunbu
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = JAP_showa_restoration }
+		x = 6
+		y = 2
+		cost = 8
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = JAP_to_tokyo
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = JAP_showa_restoration }
+		x = 10
+		y = 2
+		cost = 8
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = JAP_sun_rises
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = JAP_crush_gunbu }
+		prerequisite = { focus = JAP_to_tokyo }
+		x = 8
+		y = 3
+		cost = 10
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+			set_country_flag = JAP_unified_empire
+		}
+	}
+
+	# 섬의 통일 → 곰
+	focus = {
+		id = JAP_island_unity_emp
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = JAP_sun_rises }
+		x = 8
+		y = 4
+		cost = 8
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = JAP_bear_compromise_emp
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = JAP_island_unity_emp }
+		x = 8
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = JAP_tear_harbin
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = JAP_bear_compromise_emp }
+		mutually_exclusive = { focus = JAP_secret_rearm }
+		x = 6
+		y = 6
+		cost = 8
+		completion_reward = {
+			add_war_support = 0.08
+			add_political_power = 50
+			RVR = { add_opinion_modifier = { target = ROOT modifier = large_decrease } }
+		}
+	}
+	focus = {
+		id = JAP_secret_rearm
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = JAP_bear_compromise_emp }
+		mutually_exclusive = { focus = JAP_tear_harbin }
+		x = 10
+		y = 6
+		cost = 8
+		completion_reward = {
+			add_timed_idea = { idea = JAP_secret_rearmament days = 365 }
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = JAP_prepare_war_bear_emp
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = JAP_tear_harbin }
+		prerequisite = { focus = JAP_secret_rearm }
+		x = 8
+		y = 7
+		cost = 10
+		completion_reward = {
+			set_country_flag = JAP_ready_rj_war
+			add_war_support = 0.10
+			add_timed_idea = { idea = JAP_war_prep days = 180 }
+		}
+	}
+	focus = {
+		id = JAP_russo_japanese_war_emp
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = JAP_prepare_war_bear_emp }
+		x = 8
+		y = 8
+		cost = 10
+		completion_reward = {
+			if = {
+				limit = { country_exists = RVR }
+				create_wargoal = { type = annex_everything target = RVR }
+			}
+			if = {
+				limit = { country_exists = SOV }
+				create_wargoal = { type = annex_everything target = SOV }
+			}
+		}
+	}
+}
+
+# 공화국 트리
+focus_tree = {
+	id = japan_republic_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = JAR
+		}
+		modifier = {
+			add = 20
+			tag = JAP
+			has_country_flag = JAP_cw_republic_win
+		}
+	}
+	default = no
+
+	focus = {
+		id = JAR_revolution
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 0
+		cost = 8
+		completion_reward = {
+			add_political_power = 100
+			add_popularity = { ideology = communism popularity = 0.10 }
+		}
+	}
+	focus = {
+		id = JAR_peoples_law
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = JAR_revolution }
+		x = 8
+		y = 1
+		cost = 8
+		completion_reward = {
+			add_stability = 0.08
+			add_ideas = JAR_peoples_law_idea
+		}
+	}
+	focus = {
+		id = JAR_kill_bourgeois
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = JAR_peoples_law }
+		x = 6
+		y = 2
+		cost = 8
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = JAR_catch_king
+		icon = GFX_focus_generic_strike_at_democracy1
+		prerequisite = { focus = JAR_peoples_law }
+		x = 10
+		y = 2
+		cost = 8
+		completion_reward = {
+			add_war_support = 0.08
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = JAR_revolution_superior
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = JAR_kill_bourgeois }
+		prerequisite = { focus = JAR_catch_king }
+		x = 8
+		y = 3
+		cost = 10
+		completion_reward = {
+			add_stability = 0.10
+			set_country_flag = JAR_unified
+		}
+	}
+	focus = {
+		id = JAR_island_unity
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = JAR_revolution_superior }
+		x = 8
+		y = 4
+		cost = 8
+		completion_reward = {
+			add_stability = 0.08
+		}
+	}
+	focus = {
+		id = JAR_bear_compromise
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = JAR_island_unity }
+		x = 8
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = JAR_pro_soviet
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = JAR_bear_compromise }
+		mutually_exclusive = { focus = JAR_anti_soviet }
+		x = 6
+		y = 6
+		cost = 8
+		completion_reward = {
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+				add_opinion_modifier = { target = SOV modifier = large_increase }
+			}
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = JAR_anti_soviet
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = JAR_bear_compromise }
+		mutually_exclusive = { focus = JAR_pro_soviet }
+		x = 10
+		y = 6
+		cost = 8
+		completion_reward = {
+			add_war_support = 0.08
+			if = {
+				limit = { country_exists = SOV }
+				add_opinion_modifier = { target = SOV modifier = large_decrease }
+			}
+		}
+	}
+	focus = {
+		id = JAR_prepare_war_bear
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = JAR_pro_soviet }
+		prerequisite = { focus = JAR_anti_soviet }
+		x = 8
+		y = 7
+		cost = 10
+		completion_reward = {
+			set_country_flag = JAR_ready_rj_war
+			add_war_support = 0.10
+			add_timed_idea = { idea = JAP_war_prep days = 180 }
+		}
+	}
+	focus = {
+		id = JAR_russo_japanese_war
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = JAR_prepare_war_bear }
+		x = 8
+		y = 8
+		cost = 10
+		completion_reward = {
+			if = {
+				limit = { country_exists = RVR }
+				create_wargoal = { type = annex_everything target = RVR }
+			}
+			if = {
+				limit = {
+					has_completed_focus = JAR_anti_soviet
+					country_exists = SOV
+				}
+				create_wargoal = { type = annex_everything target = SOV }
+			}
+		}
+	}
+}
+
+# 군부 트리
+focus_tree = {
+	id = japan_military_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = JAA
+		}
+		modifier = {
+			add = 20
+			tag = JAP
+			has_country_flag = JAP_cw_military_win
+		}
+	}
+	default = no
+
+	focus = {
+		id = JAA_military_revival
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 8
+		y = 0
+		cost = 8
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.08
+		}
+	}
+	focus = {
+		id = JAA_far_right
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = JAA_military_revival }
+		x = 8
+		y = 1
+		cost = 8
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			set_politics = { ruling_party = fascism elections_allowed = no }
+		}
+	}
+	focus = {
+		id = JAA_war_with_emperor
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = JAA_far_right }
+		x = 6
+		y = 2
+		cost = 8
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = JAA_suppress_revolution
+		icon = GFX_focus_generic_strike_at_democracy1
+		prerequisite = { focus = JAA_far_right }
+		x = 10
+		y = 2
+		cost = 8
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = communism popularity = -0.10 }
+		}
+	}
+	focus = {
+		id = JAA_military_superior
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = JAA_war_with_emperor }
+		prerequisite = { focus = JAA_suppress_revolution }
+		x = 8
+		y = 3
+		cost = 10
+		completion_reward = {
+			add_ideas = JAA_military_rule
+			set_country_flag = JAA_unified
+		}
+	}
+	focus = {
+		id = JAA_island_unity
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = JAA_military_superior }
+		x = 8
+		y = 4
+		cost = 8
+		completion_reward = {
+			add_stability = 0.08
+		}
+	}
+	focus = {
+		id = JAA_bear_compromise
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = JAA_island_unity }
+		x = 8
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = JAA_tear_harbin
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = JAA_bear_compromise }
+		mutually_exclusive = { focus = JAA_secret_rearm }
+		x = 6
+		y = 6
+		cost = 8
+		completion_reward = {
+			add_war_support = 0.08
+			RVR = { add_opinion_modifier = { target = ROOT modifier = large_decrease } }
+		}
+	}
+	focus = {
+		id = JAA_secret_rearm
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = JAA_bear_compromise }
+		mutually_exclusive = { focus = JAA_tear_harbin }
+		x = 10
+		y = 6
+		cost = 8
+		completion_reward = {
+			add_timed_idea = { idea = JAP_secret_rearmament days = 365 }
+		}
+	}
+	focus = {
+		id = JAA_prepare_war_bear
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = JAA_tear_harbin }
+		prerequisite = { focus = JAA_secret_rearm }
+		x = 8
+		y = 7
+		cost = 10
+		completion_reward = {
+			set_country_flag = JAA_ready_rj_war
+			add_war_support = 0.10
+			add_timed_idea = { idea = JAP_war_prep days = 180 }
+		}
+	}
+	focus = {
+		id = JAA_russo_japanese_war
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = JAA_prepare_war_bear }
+		x = 8
+		y = 8
+		cost = 10
+		completion_reward = {
+			if = {
+				limit = { country_exists = RVR }
+				create_wargoal = { type = annex_everything target = RVR }
+			}
+		}
+	}
+}

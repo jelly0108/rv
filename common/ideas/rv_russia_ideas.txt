@@ -1,0 +1,55 @@
+ideas = {
+	country = {
+		RVR_nationality_law = {
+			picture = generic_pp_unity_bonus
+			modifier = {
+				compliance_growth = 0.07
+			}
+		}
+		RVR_corporate_support_idea = {
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+		RVR_royal_business = {
+			picture = generic_goods_red_bonus
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+		RVR_cossack_loyalty = {
+			picture = generic_manpower_bonus
+			modifier = {
+				compliance_growth = 0.05
+			}
+		}
+		RVR_five_year_plan = {
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+		RVR_rj_war_prep = {
+			picture = generic_war_preparation
+			modifier = {
+				war_support_weekly = 0.002
+				army_org_factor = 0.05
+			}
+		}
+		SOV_nkvd_idea = {
+			picture = generic_secret_police
+			modifier = {
+				resistance_damage_to_garrison = -0.15
+				foreign_subversive_activites = -0.30
+			}
+		}
+		SOV_japan_prep = {
+			picture = generic_war_preparation
+			modifier = {
+				war_support_factor = 0.05
+			}
+		}
+	}
+}

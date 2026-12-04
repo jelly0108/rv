@@ -1,0 +1,55 @@
+# League of Nations — scripted localisation
+
+defined_text = {
+	name = RV_LON_DIP_VALUE
+	text = {
+		localization_key = RV_LON_DIP_NUM
+	}
+}
+
+defined_text = {
+	name = RV_LON_FAIL_VALUE
+	text = {
+		localization_key = RV_LON_FAIL_NUM
+	}
+}
+
+defined_text = {
+	name = RV_LON_STATUS_LINE
+	text = {
+		trigger = { has_global_flag = rv_lon_dissolved }
+		localization_key = RV_LON_STATUS_DISSOLVED
+	}
+	text = {
+		trigger = { has_global_flag = rv_lon_active }
+		localization_key = RV_LON_STATUS_ACTIVE
+	}
+	text = {
+		localization_key = RV_LON_STATUS_INACTIVE
+	}
+}
+
+defined_text = {
+	name = RV_LON_MEMBER_LINE
+	text = {
+		trigger = { has_country_flag = rv_lon_member }
+		localization_key = RV_LON_IS_MEMBER
+	}
+	text = {
+		localization_key = RV_LON_NOT_MEMBER
+	}
+}
+
+defined_text = {
+	name = RV_LON_CAN_MEDIATE_LINE
+	text = {
+		trigger = {
+			has_global_flag = rv_lon_active
+			check_variable = { global.rv_lon_diplomacy > 69 }
+		}
+		localization_key = RV_LON_MEDIATE_YES
+	}
+	text = {
+		localization_key = RV_LON_MEDIATE_NO
+	}
+}

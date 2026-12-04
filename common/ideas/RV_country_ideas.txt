@@ -1,0 +1,8 @@
+ideas = {
+    country = {
+        RV_GER_Eastern_Defense = { picture = generic_army_bonus modifier = { army_org_factor = 0.05 planning_speed = 0.05 } }
+        RV_GER_Security_Service = { picture = generic_intelligence_bonus modifier = { stability_factor = 0.05 resistance_growth = -0.05 } }
+        RV_BLR_Military_Buildup = { picture = generic_army_bonus modifier = { recruitable_population_factor = 0.02 army_org_factor = 0.05 } }
+        RV_POL_Economic_Reform = { picture = generic_industry modifier = { industrial_capacity_factory = 0.05 production_speed_buildings_factor = 0.05 } }
+    }
+}

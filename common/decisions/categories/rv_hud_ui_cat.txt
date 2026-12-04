@@ -1,0 +1,4 @@
+rv_hud_ui_cat = {
+	icon = generic_political_actions
+	priority = 110
+}

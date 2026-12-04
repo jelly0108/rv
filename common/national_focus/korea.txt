@@ -1,0 +1,229 @@
+focus_tree = {
+	id = korean_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = KOR
+		}
+	}
+	default = no
+
+	# 1. 대한의 미래
+	focus = {
+		id = KOR_future_of_korea
+		icon = GFX_focus_KOR_future_of_korea
+		x = 10
+		y = 0
+		cost = 10
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	# 2. 3월 사건
+	focus = {
+		id = KOR_march_event
+		icon = GFX_focus_KOR_march_event
+		prerequisite = { focus = KOR_future_of_korea }
+		x = 10
+		y = 1
+		cost = 5
+		completion_reward = {
+			country_event = { id = korea_events.1 }
+		}
+	}
+
+	# ==================================================
+	# 갈래 1: 절대 왕정 이강
+	# ==================================================
+	focus = {
+		id = KOR_absolute_monarchy_yi_kang
+		icon = GFX_focus_KOR_absolute_monarchy_yi_kang
+		prerequisite = { focus = KOR_march_event }
+		mutually_exclusive = {
+			focus = KOR_this_beautiful_liberty
+			focus = KOR_pro_russian_democracy
+		}
+		x = 4
+		y = 2
+		cost = 10
+		completion_reward = {
+			set_politics = {
+				ruling_party = monarchism
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = monarchism
+				popularity = 0.30
+			}
+			promote_character = KOR_yi_kang
+		}
+	}
+
+	focus = {
+		id = KOR_foothold_of_absolutism
+		icon = GFX_focus_KOR_foothold_of_absolutism
+		prerequisite = { focus = KOR_absolute_monarchy_yi_kang }
+		x = 4
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = KOR_imperial_expansion
+		icon = GFX_focus_KOR_imperial_expansion
+		prerequisite = { focus = KOR_foothold_of_absolutism }
+		x = 4
+		y = 4
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.10
+			set_country_flag = KOR_unlock_imperial_expansion_decisions
+		}
+	}
+
+	focus = {
+		id = KOR_path_of_autonomy
+		icon = GFX_focus_KOR_path_of_autonomy
+		prerequisite = { focus = KOR_imperial_expansion }
+		x = 4
+		y = 5
+		cost = 10
+		completion_reward = {
+			add_political_power = 200
+			add_stability = 0.15
+		}
+	}
+
+	# ==================================================
+	# 갈래 2: 이 아름다운 자유
+	# ==================================================
+	focus = {
+		id = KOR_this_beautiful_liberty
+		icon = GFX_focus_KOR_this_beautiful_liberty
+		prerequisite = { focus = KOR_march_event }
+		mutually_exclusive = {
+			focus = KOR_absolute_monarchy_yi_kang
+			focus = KOR_pro_russian_democracy
+		}
+		x = 10
+		y = 2
+		cost = 10
+		completion_reward = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.15
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = KOR_seo_jaepil_cabinet
+		icon = GFX_focus_KOR_seo_jaepil_cabinet
+		prerequisite = { focus = KOR_this_beautiful_liberty }
+		x = 9
+		y = 3
+		cost = 5
+		completion_reward = {
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.20
+			}
+			promote_character = KOR_seo_jaepil
+		}
+	}
+
+	focus = {
+		id = KOR_liberal_party
+		icon = GFX_focus_KOR_liberal_party
+		prerequisite = { focus = KOR_seo_jaepil_cabinet }
+		x = 11
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.15
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_morning_at_deoksugung
+		icon = GFX_focus_KOR_morning_at_deoksugung
+		prerequisite = { focus = KOR_seo_jaepil_cabinet }
+		prerequisite = { focus = KOR_path_of_autonomy }
+                prerequisite = { focus = KOR_reform_not_treason }
+		x = 10
+		y = 4
+		cost = 10
+		completion_reward = {
+			country_event = { id = korea_events.2 }
+		}
+	}
+
+	# ==================================================
+	# 갈래 3: 친러 민주정
+	# ==================================================
+	focus = {
+		id = KOR_pro_russian_democracy
+		icon = GFX_focus_KOR_pro_russian_democracy
+		prerequisite = { focus = KOR_march_event }
+		mutually_exclusive = {
+			focus = KOR_absolute_monarchy_yi_kang
+			focus = KOR_this_beautiful_liberty
+		}
+		x = 16
+		y = 2
+		cost = 10
+		completion_reward = {
+			add_opinion_modifier = {
+				target = RVR
+				modifier = large_increase
+			}
+			add_popularity = {
+				ideology = authoritarian
+				popularity = 0.15
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_yi_kang_reputation_fall
+		icon = GFX_focus_KOR_yi_kang_reputation_fall
+		prerequisite = { focus = KOR_pro_russian_democracy }
+		x = 16
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_stability = -0.05
+			add_popularity = {
+				ideology = monarchism
+				popularity = -0.20
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_reform_not_treason
+		icon = GFX_focus_KOR_reform_not_treason
+		prerequisite = { focus = KOR_yi_kang_reputation_fall }
+		x = 16
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+}

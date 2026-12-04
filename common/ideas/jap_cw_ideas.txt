@@ -1,0 +1,56 @@
+ideas = {
+	country = {
+		JAP_militarism_idea = {
+			picture = generic_fascism_drift_bonus
+			modifier = {
+				war_support_factor = 0.10
+				army_org_factor = 0.05
+				fascism_drift = 0.03
+			}
+		}
+		JAP_commune_idea = {
+			picture = generic_communism_drift_bonus
+			modifier = {
+				stability_factor = -0.05
+				communism_drift = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+		JAP_showa_idea = {
+			picture = generic_pp_unity_bonus
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = 0.05
+			}
+		}
+		JAP_secret_rearmament = {
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.08
+			}
+		}
+		JAP_war_prep = {
+			picture = generic_war_preparation
+			modifier = {
+				army_org_factor = 0.05
+				training_time_factor = -0.10
+			}
+		}
+		JAR_peoples_law_idea = {
+			picture = generic_pp_bonus
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.03
+			}
+		}
+		JAA_military_rule = {
+			picture = generic_fascism_drift_bonus
+			modifier = {
+				war_support_factor = 0.10
+				conscription = 0.02
+				army_attack_factor = 0.05
+			}
+		}
+	}
+}

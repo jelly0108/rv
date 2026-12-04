@@ -1,0 +1,88 @@
+characters = {
+
+	# 블라디미르 레닌
+	SOV_vladimir_lenin = {
+		name = SOV_vladimir_lenin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_vladimir_lenin"
+			}
+		}
+		country_leader = {
+			ideology = communism_subtype
+			traits = { }
+			expire = "1936.3.1"
+		}
+	}
+
+	# 레프 트로츠키
+	SOV_lev_trotsky = {
+		name = SOV_lev_trotsky
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_lev_trotsky"
+			}
+		}
+		country_leader = {
+			ideology = communism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 이오시프 스탈린
+	SOV_iosif_stalin = {
+		name = SOV_iosif_stalin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_iosif_stalin"
+			}
+		}
+		country_leader = {
+			ideology = communism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 니콜라이 부하린
+	SOV_nikolai_bukharin = {
+		name = SOV_nikolai_bukharin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_nikolai_bukharin"
+			}
+		}
+		country_leader = {
+			ideology = communism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 미하일 투하체프스키 — 붉은 군대 쿠데타
+	SOV_mikhail_tukhachevsky = {
+		name = SOV_mikhail_tukhachevsky
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_mikhail_tukhachevsky"
+			}
+			army = {
+				large = "GFX_portrait_SOV_mikhail_tukhachevsky"
+			}
+		}
+		country_leader = {
+			ideology = communism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+		corps_commander = {
+			traits = { brilliant_strategist career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+}

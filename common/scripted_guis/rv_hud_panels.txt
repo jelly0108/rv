@@ -1,0 +1,53 @@
+scripted_gui = {
+
+	# 정치 탭 — 국기 클릭 시 뜨는 politics 창에 붙음 (TNO식)
+	rv_hud_politics_gui = {
+		window_name = "rv_hud_politics"
+		context_type = player_context
+		parent_window_token = politics_tab
+
+		visible = {
+			is_ai = no
+		}
+
+		effects = {
+			btn_close_pol_click = {
+				# parent_window_token 사용 시 닫기는 바닐라 창 닫기와 함께
+			}
+			law1_click = { add_political_power = 0 }
+			law2_click = { add_political_power = 0 }
+			law3_click = { add_political_power = 0 }
+			law4_click = { add_political_power = 0 }
+			law5_click = { add_political_power = 0 }
+			law6_click = { add_political_power = 0 }
+		}
+
+		triggers = {
+			btn_close_pol_click_enabled = { always = yes }
+			law1_click_enabled = { always = yes }
+			law2_click_enabled = { always = yes }
+			law3_click_enabled = { always = yes }
+			law4_click_enabled = { always = yes }
+			law5_click_enabled = { always = yes }
+			law6_click_enabled = { always = yes }
+		}
+	}
+
+	# 외교 탭
+	rv_hud_diplomacy_gui = {
+		window_name = "rv_hud_diplomacy"
+		context_type = player_context
+		parent_window_token = diplomacy_tab
+
+		visible = {
+			is_ai = no
+		}
+
+		effects = {
+			btn_close_dip_click = { }
+		}
+		triggers = {
+			btn_close_dip_click_enabled = { always = yes }
+		}
+	}
+}

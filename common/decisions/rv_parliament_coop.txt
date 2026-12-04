@@ -1,0 +1,45 @@
+rv_parliament_coop_category = {
+
+	rv_party_cooperation = {
+		icon = generic_political_actions
+		cost = 80
+		days_re_enable = 30
+		priority = 100
+		allowed = { always = yes }
+		available = {
+			has_country_flag = rv_parliament_enabled
+			has_country_flag = rv_bill_active
+		}
+		visible = {
+			has_country_flag = rv_parliament_enabled
+			OR = {
+				tag = RVR
+				tag = SOV
+				tag = KOR
+				tag = JAP
+			}
+		}
+		complete_effect = {
+			rv_party_cooperate = yes
+		}
+	}
+
+	# 디버그/테스트용 — 원하면 삭제
+	rv_debug_start_bill = {
+		icon = generic_political_actions
+		cost = 0
+		allowed = { always = yes }
+		available = {
+			is_debug = yes
+			has_country_flag = rv_parliament_enabled
+			NOT = { has_country_flag = rv_bill_active }
+		}
+		visible = {
+			is_debug = yes
+			has_country_flag = rv_parliament_enabled
+		}
+		complete_effect = {
+			rv_start_bill = yes
+		}
+	}
+}

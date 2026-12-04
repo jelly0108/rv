@@ -1,0 +1,88 @@
+focus_tree = {
+    id = RV_POL_tree
+    country = { factor = 0 modifier = { add = 10 tag = POL } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+
+    focus = {
+        id = RV_POL_Many_Problems
+        icon = GFX_goal_generic_political_reform
+        x = 10 y = 0
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.1 days = 1 } }
+    }
+    focus = {
+        id = RV_POL_Economic_Problems
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 6 y = 1
+        prerequisite = { focus = RV_POL_Many_Problems }
+        cost = 10
+        completion_reward = { set_country_flag = RV_POL_economic_branch }
+    }
+    focus = {
+        id = RV_POL_Lithuanian_Economic_Revival
+        icon = GFX_goal_generic_construct_infrastructure
+        x = 4 y = 2
+        prerequisite = { focus = RV_POL_Economic_Problems }
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.2 days = 1 } }
+    }
+    focus = {
+        id = RV_POL_Galicia_Agriculture
+        icon = GFX_goal_generic_production
+        x = 6 y = 2
+        prerequisite = { focus = RV_POL_Lithuanian_Economic_Revival }
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.3 days = 1 } }
+    }
+    focus = {
+        id = RV_POL_Industrialization
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 6 y = 3
+        prerequisite = { focus = RV_POL_Galicia_Agriculture }
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.4 days = 1 } }
+    }
+
+    focus = {
+        id = RV_POL_Political_Problems
+        icon = GFX_goal_generic_political_pressure
+        x = 14 y = 1
+        prerequisite = { focus = RV_POL_Many_Problems }
+        cost = 10
+        completion_reward = { set_country_flag = RV_POL_political_branch }
+    }
+    focus = {
+        id = RV_POL_Dictatorship
+        icon = GFX_goal_generic_political_reform
+        x = 12 y = 2
+        prerequisite = { focus = RV_POL_Political_Problems }
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.5 days = 1 } }
+    }
+    focus = {
+        id = RV_POL_Baltic_Question
+        icon = GFX_goal_generic_demand_territory
+        x = 14 y = 2
+        prerequisite = { focus = RV_POL_Dictatorship }
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.6 days = 1 } }
+    }
+    focus = {
+        id = RV_POL_Sejm_and_Silesia
+        icon = GFX_goal_generic_political_pressure
+        x = 14 y = 3
+        prerequisite = { focus = RV_POL_Baltic_Question }
+        cost = 10
+        completion_reward = { country_event = { id = RV_POL.7 days = 1 } }
+    }
+    focus = {
+        id = RV_POL_Resolution
+        icon = GFX_goal_generic_political_reform
+        x = 10 y = 4
+        prerequisite = { focus = RV_POL_Industrialization focus = RV_POL_Sejm_and_Silesia }
+        cost = 10
+        available = { has_country_flag = RV_POL_industry_success has_country_flag = RV_POL_silesia_success }
+        completion_reward = { add_stability = 0.10 add_political_power = 100 set_country_flag = RV_POL_problems_resolved }
+    }
+}

@@ -1,0 +1,56 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = rv_safe_startup } }
+				set_global_flag = rv_safe_startup
+
+				if = {
+					limit = { country_exists = BLR }
+					BLR = {
+						set_politics = {
+							ruling_party = democratic
+							elections_allowed = yes
+						}
+						set_popularities = {
+							democratic = 70
+							fascism = 15
+							communism = 15
+						}
+					}
+				}
+				if = {
+					limit = { country_exists = LIT }
+					LIT = {
+						set_politics = {
+							ruling_party = authoritarian
+							elections_allowed = no
+						}
+						set_popularities = {
+							authoritarian = 100
+						}
+					}
+				}
+				if = {
+					limit = { country_exists = UKR }
+					UKR = {
+						set_politics = {
+							ruling_party = authoritarian
+							elections_allowed = no
+						}
+						set_popularities = {
+							authoritarian = 80
+							democratic = 20
+						}
+					}
+				}
+				if = {
+					limit = { country_exists = TUR }
+					TUR = {
+						set_cosmetic_tag = TUR_ottoman_kingdom
+					}
+				}
+			}
+		}
+	}
+}

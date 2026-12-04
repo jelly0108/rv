@@ -1,0 +1,183 @@
+ideas = {
+	country = {
+		# ----- 일반 법안 (중점으로 unlock) -----
+		rv_bill_industrial_subsidy = {
+			picture = generic_exploit_mines
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+		rv_bill_agrarian_reform = {
+			picture = generic_agrarian_reform
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+		rv_bill_press_freedom = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_weekly = -0.001
+			}
+		}
+		rv_bill_labor_rights = {
+			picture = generic_production_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				consumer_goods_factor = 0.03
+			}
+		}
+		rv_bill_police_act = {
+			picture = generic_secret_police
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = -0.05
+			}
+		}
+		rv_bill_education = {
+			picture = generic_research_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+		rv_bill_army_budget = {
+			picture = generic_army_war_college
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				army_org_factor = 0.05
+			}
+		}
+		rv_bill_navy_budget = {
+			picture = generic_navy_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+			}
+		}
+		rv_bill_tax_reform = {
+			picture = generic_goods_red_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+			}
+		}
+		rv_bill_infrastructure = {
+			picture = generic_build_infrastructure
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+		rv_bill_conscription = {
+			picture = generic_manpower_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+			}
+		}
+		rv_bill_welfare = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.06
+				consumer_goods_factor = 0.04
+			}
+		}
+		rv_bill_censorship = {
+			picture = generic_intel_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.05
+				drift_defence_factor = 0.25
+			}
+		}
+		rv_bill_trade_open = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.25
+				consumer_goods_factor = -0.03
+			}
+		}
+		rv_bill_land_redistribution = {
+			picture = generic_agrarian_society
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				monthly_population = 0.05
+			}
+		}
+
+		# ----- 전시 법안 5 -----
+		rv_bill_war_economy = {
+			picture = generic_production_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conversion_cost_civ_to_mil_factor = -0.20
+				industrial_capacity_factory = 0.10
+			}
+		}
+		rv_bill_total_mobilization = {
+			picture = generic_manpower_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.03
+				consumer_goods_factor = 0.05
+			}
+		}
+		rv_bill_emergency_powers = {
+			picture = generic_intel_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.05
+			}
+		}
+		rv_bill_war_bonds = {
+			picture = generic_goods_red_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.10
+			}
+		}
+		rv_bill_martial_law = {
+			picture = generic_secret_police
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+ideas = {
+	country = {
+
+		# ASI5: "Not_Bad"  (EVERY DAY: add +0.2 war support and +0.03 stability)
+		# The daily add is done in PART 6 (on_actions), because the game has no
+		# daily modifier. The idea itself carries no modifier.
+		Not_Bad = {
+			picture = generic_pp_unity
+			allowed = { always = no }
+			modifier = {
+			}
+		}
+
+		# ASI10A: military factory construction speed +0.3
+		ASI_military_construction_boost = {
+			picture = generic_pp_unity
+			allowed = { always = no }
+			modifier = {
+				production_speed_arms_factory_factor = 0.3
+			}
+		}
+
+		# ASI10B: civilian factory construction speed +0.3
+		ASI_civilian_construction_boost = {
+			picture = generic_pp_unity
+			allowed = { always = no }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.3
+			}
+		}
+	}
+}

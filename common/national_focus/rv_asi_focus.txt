@@ -1,0 +1,212 @@
+focus_tree = {
+	id = ASI_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ASI
+		}
+	}
+
+	default = no
+
+	# ---------------- ASI1 : stability +0.2 ----------------
+	focus = {
+		id = ASI1
+		icon = GFX_goal_ASI1
+		x = 5
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.2
+		}
+	}
+
+	# ---------------- ASI2 / ASI3 / ASI4 : political power +25 each ----------------
+	focus = {
+		id = ASI2
+		icon = GFX_goal_ASI2
+		prerequisite = { focus = ASI1 }
+		x = 3
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = ASI3
+		icon = GFX_goal_ASI3
+		prerequisite = { focus = ASI1 }
+		x = 5
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = ASI4
+		icon = GFX_goal_ASI4
+		prerequisite = { focus = ASI1 }
+		x = 7
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	# ---------------- ASI5 : needs ASI2 AND ASI3 AND ASI4 ----------------
+	# (each prerequisite block is an AND; focuses inside one block are OR)
+	focus = {
+		id = ASI5
+		icon = GFX_goal_ASI5
+		prerequisite = { focus = ASI2 }
+		prerequisite = { focus = ASI3 }
+		prerequisite = { focus = ASI4 }
+		x = 5
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = Not_Bad
+		}
+	}
+
+	# ---------------- ASI6 / ASI7 : mutually exclusive ----------------
+	focus = {
+		id = ASI6
+		icon = GFX_goal_ASI6
+		prerequisite = { focus = ASI5 }
+		mutually_exclusive = { focus = ASI7 }
+		x = 3
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 0.7
+		}
+	}
+	focus = {
+		id = ASI7
+		icon = GFX_goal_ASI7
+		prerequisite = { focus = ASI5 }
+		mutually_exclusive = { focus = ASI6 }
+		x = 7
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_war_support = 0.014
+		}
+	}
+
+	# ================= Branch B (after ASI6) =================
+	focus = {
+		id = ASI8B
+		icon = GFX_goal_ASI8B
+		prerequisite = { focus = ASI6 }
+		x = 2
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			log = "ASI8B placeholder 000"
+		}
+	}
+	focus = {
+		id = ASI9B
+		icon = GFX_goal_ASI9B
+		prerequisite = { focus = ASI6 }
+		x = 4
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			log = "ASI9B placeholder 000"
+		}
+	}
+	focus = {
+		id = ASI10B
+		icon = GFX_goal_ASI10B
+		prerequisite = { focus = ASI8B }
+		prerequisite = { focus = ASI9B }
+		x = 3
+		y = 5
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = ASI_civilian_construction_boost
+		}
+	}
+
+	# ================= Branch A (after ASI7) =================
+	focus = {
+		id = ASI8A
+		icon = GFX_goal_ASI8A
+		prerequisite = { focus = ASI7 }
+		x = 6
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_country_flag = ASI_russian_factory_strike_unlocked
+			custom_effect_tooltip = ASI_russian_factory_strike_unlock_tt
+		}
+	}
+	focus = {
+		id = ASI9A
+		icon = GFX_goal_ASI9A
+		prerequisite = { focus = ASI7 }
+		x = 8
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_country_flag = ASI_soviet_civil_war_intervention_unlocked
+			custom_effect_tooltip = ASI_soviet_civil_war_intervention_unlock_tt
+		}
+	}
+	focus = {
+		id = ASI10A
+		icon = GFX_goal_ASI10A
+		prerequisite = { focus = ASI8A }
+		prerequisite = { focus = ASI9A }
+		x = 7
+		y = 5
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = ASI_military_construction_boost
+		}
+	}
+
+	# ---------------- ASI11 : needs ASI10A OR ASI10B ----------------
+	focus = {
+		id = ASI11
+		icon = GFX_goal_ASI11
+		prerequisite = { focus = ASI10A focus = ASI10B }
+		x = 5
+		y = 6
+		cost = 10
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_stability = -0.2
+			add_war_support = 0.2
+			create_wargoal = {
+				type = annex_everything
+				target = SOV
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = RVR
+			}
+		}
+	}
+}

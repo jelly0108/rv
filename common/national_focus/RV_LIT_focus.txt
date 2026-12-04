@@ -1,0 +1,181 @@
+focus_tree = {
+    id = RV_LIT_initial_tree
+    country = { factor = 0 modifier = { add = 10 tag = LIT } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+
+    focus = {
+        id = RV_LIT_Baltic_Dispute
+        icon = GFX_goal_Baltic_Duspute
+        x = 5 y = 0
+        cost = 10
+        completion_reward = { country_event = { id = RV_LIT.1 days = 1 } }
+    }
+    focus = {
+        id = RV_LIT_Governor_Assassination
+        icon = GFX_goal_Governor_Assassination
+        x = 5 y = 1
+        prerequisite = { focus = RV_LIT_Baltic_Dispute }
+        cost = 10
+        completion_reward = { country_event = { id = RV_LIT.2 days = 1 } }
+    }
+    focus = {
+        id = RV_LIT_Approve_Elections
+        icon = GFX_goal_Approve_Elections
+        x = 3 y = 2
+        prerequisite = { focus = RV_LIT_Governor_Assassination }
+        cost = 10
+        available = { has_country_flag = RV_LIT_election_choice_open NOT = { has_country_flag = RV_LIT_election_refused } }
+        completion_reward = { country_event = { id = RV_LIT.3 days = 1 } }
+    }
+    focus = {
+        id = RV_LIT_Refuse_Elections
+        icon = GFX_goal_generic_political_pressure
+        x = 7 y = 2
+        prerequisite = { focus = RV_LIT_Governor_Assassination }
+        cost = 10
+        available = { has_country_flag = RV_LIT_election_choice_open NOT = { has_country_flag = RV_LIT_election_approved } }
+        completion_reward = { country_event = { id = RV_LIT.4 days = 1 } }
+    }
+    focus = {
+        id = RV_LIT_Stop_Elections
+        icon = GFX_goal_Stop_Elections
+        x = 5 y = 3
+        prerequisite = { focus = RV_LIT_Approve_Elections focus = RV_LIT_Refuse_Elections }
+        cost = 10
+        available = { OR = { has_country_flag = RV_LIT_election_approved has_country_flag = RV_LIT_election_refused } }
+        completion_reward = { country_event = { id = RV_LIT.5 days = 1 } }
+    }
+}
+
+focus_tree = {
+    id = RV_LIT_crisis_tree
+    country = { factor = 0 modifier = { add = 10 tag = LIT } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+    focus = {
+        id = RV_LIT_Burning_Baltic
+        icon = GFX_goal_generic_political_pressure
+        x = 5 y = 0
+        cost = 10
+        completion_reward = { add_stability = -0.05 }
+    }
+    focus = {
+        id = RV_LIT_Broken_Governorate
+        icon = GFX_goal_generic_national_unity
+        x = 5 y = 1
+        prerequisite = { focus = RV_LIT_Burning_Baltic }
+        cost = 10
+        completion_reward = { add_stability = -0.05 }
+    }
+    focus = {
+        id = RV_LIT_Tinderbox
+        icon = GFX_goal_generic_political_reform
+        x = 3 y = 2
+        prerequisite = { focus = RV_LIT_Broken_Governorate }
+        cost = 10
+        completion_reward = { set_country_flag = RV_LIT_tinderbox }
+    }
+    focus = {
+        id = RV_LIT_Ask_West
+        icon = GFX_goal_generic_improve_relations
+        x = 7 y = 2
+        prerequisite = { focus = RV_LIT_Broken_Governorate }
+        cost = 10
+        completion_reward = { set_country_flag = RV_LIT_asked_west }
+    }
+    focus = {
+        id = RV_LIT_Independence_Decision
+        icon = GFX_goal_generic_demand_territory
+        x = 5 y = 3
+        prerequisite = { focus = RV_LIT_Tinderbox focus = RV_LIT_Ask_West }
+        cost = 10
+        available = { has_country_flag = RV_LIT_tinderbox has_country_flag = RV_LIT_asked_west }
+        completion_reward = { country_event = { id = RV_LIT.6 days = 1 } }
+    }
+}
+
+focus_tree = {
+    id = RV_PBL_collaboration_tree
+    country = { factor = 0 modifier = { add = 10 tag = PBL } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+    focus = {
+        id = RV_PBL_Suppress_Revolution
+        icon = GFX_goal_generic_police
+        x = 5 y = 0
+        cost = 10
+        completion_reward = { add_stability = 0.05 }
+    }
+    focus = {
+        id = RV_PBL_Polska
+        icon = GFX_goal_generic_political_pressure
+        x = 5 y = 1
+        prerequisite = { focus = RV_PBL_Suppress_Revolution }
+        cost = 10
+        completion_reward = { add_political_power = 50 }
+    }
+    focus = {
+        id = RV_PBL_Strengthen_Right
+        icon = GFX_goal_generic_national_unity
+        x = 3 y = 2
+        prerequisite = { focus = RV_PBL_Polska }
+        cost = 10
+        completion_reward = { add_war_support = 0.05 set_country_flag = RV_PBL_right_strengthened }
+    }
+    focus = {
+        id = RV_PBL_Ask_Germany
+        icon = GFX_goal_generic_improve_relations
+        x = 7 y = 2
+        prerequisite = { focus = RV_PBL_Polska }
+        cost = 10
+        completion_reward = { country_event = { id = RV_LIT.10 days = 1 } }
+    }
+    focus = {
+        id = RV_PBL_Advance_Against_Independents
+        icon = GFX_goal_generic_major_war
+        x = 5 y = 3
+        prerequisite = { focus = RV_PBL_Strengthen_Right focus = RV_PBL_Ask_Germany }
+        cost = 10
+        completion_reward = { add_army_experience = 15 }
+    }
+}
+
+focus_tree = {
+    id = RV_LIT_independence_tree
+    country = { factor = 0 modifier = { add = 10 tag = LIT } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+    focus = {
+        id = RV_LIT_Independence
+        icon = GFX_goal_generic_demand_territory
+        x = 5 y = 0
+        cost = 10
+        completion_reward = { add_stability = 0.05 }
+    }
+    focus = {
+        id = RV_LIT_Prepare_War
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 3 y = 1
+        prerequisite = { focus = RV_LIT_Independence }
+        cost = 10
+        completion_reward = { set_country_flag = RV_LIT_war_prepared }
+    }
+    focus = {
+        id = RV_LIT_Gather_Army
+        icon = GFX_goal_generic_allies_build_infantry
+        x = 7 y = 1
+        prerequisite = { focus = RV_LIT_Independence }
+        cost = 10
+        completion_reward = { set_country_flag = RV_LIT_army_gathered }
+    }
+    focus = {
+        id = RV_LIT_War_for_Full_Independence
+        icon = GFX_goal_generic_major_war
+        x = 5 y = 2
+        prerequisite = { focus = RV_LIT_Prepare_War focus = RV_LIT_Gather_Army }
+        cost = 10
+        available = { has_country_flag = RV_LIT_war_prepared has_country_flag = RV_LIT_army_gathered }
+        completion_reward = { country_event = { id = RV_LIT.11 days = 1 } }
+    }
+}

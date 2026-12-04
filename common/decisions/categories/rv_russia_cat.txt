@@ -1,0 +1,17 @@
+rv_russia_civil_category = {
+	icon = generic_independence
+	priority = 180
+	visible = {
+		tag = RVR
+		has_country_flag = rv_southern_coup_unlocked
+	}
+}
+
+rv_russia_election_category = {
+	icon = generic_political_actions
+	priority = 175
+	visible = {
+		tag = RVR
+		has_country_flag = rv_election_open
+	}
+}

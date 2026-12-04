@@ -1,0 +1,84 @@
+# Russian Victory — League of Nations (new)
+
+rv_lon_init = {
+	if = {
+		limit = { NOT = { has_global_flag = rv_lon_initialized } }
+		set_global_flag = rv_lon_initialized
+		set_global_flag = rv_lon_active
+		set_variable = { global.rv_lon_diplomacy = 45 }
+		set_variable = { global.rv_lon_failed_wars = 0 }
+		set_variable = { global.rv_lon_active_wars = 0 }
+	}
+}
+
+rv_lon_join_member = {
+	set_country_flag = rv_lon_member
+}
+
+rv_lon_add_diplomacy = {
+	add_to_variable = { global.rv_lon_diplomacy = 5 }
+	clamp_variable = {
+		var = global.rv_lon_diplomacy
+		min = 0
+		max = 100
+	}
+	custom_effect_tooltip = RV_LON_TT_DIP_PLUS5
+}
+
+rv_lon_fail_mediation = {
+	subtract_from_variable = { global.rv_lon_diplomacy = 30 }
+	clamp_variable = {
+		var = global.rv_lon_diplomacy
+		min = 0
+		max = 100
+	}
+	add_to_variable = { global.rv_lon_failed_wars = 1 }
+	custom_effect_tooltip = RV_LON_TT_FAIL_MED
+	if = {
+		limit = { check_variable = { global.rv_lon_failed_wars > 1 } }
+		clr_global_flag = rv_lon_active
+		set_global_flag = rv_lon_dissolved
+		custom_effect_tooltip = RV_LON_TT_DISSOLVED
+	}
+}
+
+# 외교력 70 이상이면 전쟁 중지 (백평화)
+rv_lon_try_stop_war = {
+	if = {
+		limit = {
+			has_global_flag = rv_lon_active
+			check_variable = { global.rv_lon_diplomacy > 69 }
+			has_war = yes
+		}
+		every_enemy_country = {
+			limit = {
+				OR = {
+					has_country_flag = rv_lon_member
+					tag = ROOT
+				}
+			}
+			ROOT = {
+				white_peace = PREV
+			}
+		}
+		custom_effect_tooltip = RV_LON_TT_WAR_STOPPED
+	}
+}
+
+rv_lon_register_war = {
+	if = {
+		limit = { has_global_flag = rv_lon_active }
+		add_to_variable = { global.rv_lon_active_wars = 1 }
+		set_country_flag = { flag = rv_lon_war_timer days = 50 value = 1 }
+		set_country_flag = rv_lon_needs_mediation
+	}
+}
+
+rv_lon_clear_war_timer = {
+	clr_country_flag = rv_lon_war_timer
+	clr_country_flag = rv_lon_needs_mediation
+	if = {
+		limit = { check_variable = { global.rv_lon_active_wars > 0 } }
+		subtract_from_variable = { global.rv_lon_active_wars = 1 }
+	}
+}

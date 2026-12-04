@@ -1,0 +1,168 @@
+rv_lon_category = {
+
+	# ----- 상태 표시 (클릭 불가 정보용) -----
+	rv_lon_status = {
+		icon = generic_form_nation
+		cost = 0
+		allowed = { always = yes }
+		available = { always = no }
+		visible = {
+			has_global_flag = rv_lon_active
+			has_country_flag = rv_lon_member
+		}
+		priority = 200
+		complete_effect = { }
+	}
+
+	# ----- 외교 강화 (ENG / USA / FRA / ITA 만) -----
+	rv_lon_diplomatic_effort = {
+		icon = generic_political_discourse
+		cost = 30
+		command_power = 10
+		days_remove = 20
+		days_re_enable = 20
+		priority = 150
+		allowed = { always = yes }
+		available = {
+			has_global_flag = rv_lon_active
+			OR = {
+				tag = ENG
+				tag = USA
+				tag = FRA
+				tag = ITA
+			}
+			has_political_power > 29
+			has_command_power > 9
+		}
+		visible = {
+			has_global_flag = rv_lon_active
+			OR = {
+				tag = ENG
+				tag = USA
+				tag = FRA
+				tag = ITA
+			}
+		}
+		modifier = {
+			political_power_gain = -0.05
+		}
+		remove_effect = {
+			rv_lon_add_diplomacy = yes
+		}
+		complete_effect = {
+			custom_effect_tooltip = RV_LON_TT_DIP_START
+		}
+	}
+
+	# ----- 전쟁 중재 (외교력 70+, 전쟁 중 회원국) -----
+	rv_lon_mediate_war = {
+		icon = generic_form_nation
+		cost = 25
+		days_remove = 10
+		priority = 160
+		allowed = { always = yes }
+		available = {
+			has_global_flag = rv_lon_active
+			check_variable = { global.rv_lon_diplomacy > 69 }
+			has_war = yes
+			has_country_flag = rv_lon_member
+		}
+		visible = {
+			has_global_flag = rv_lon_active
+			has_country_flag = rv_lon_member
+			has_war = yes
+			has_country_flag = rv_lon_needs_mediation
+		}
+		remove_effect = {
+			rv_lon_try_stop_war = yes
+			rv_lon_clear_war_timer = yes
+		}
+		complete_effect = {
+			custom_effect_tooltip = RV_LON_TT_MEDIATE
+		}
+	}
+
+	# ----- 회원 가입 (시작 시 자동이지만 수동 재가입용) -----
+	rv_lon_rejoin = {
+		icon = generic_form_nation
+		cost = 20
+		fire_only_once = yes
+		priority = 50
+		allowed = { always = yes }
+		available = {
+			has_global_flag = rv_lon_active
+			NOT = { has_country_flag = rv_lon_member }
+			is_subject = no
+		}
+		visible = {
+			has_global_flag = rv_lon_active
+			NOT = { has_country_flag = rv_lon_member }
+			# 원래 목록 국가만
+			OR = {
+				tag = ENG
+				tag = FRA
+				tag = HOL
+				tag = BEL
+				tag = LUX
+				tag = SWI
+				tag = POR
+				tag = POL
+				tag = NOR
+				tag = SWE
+				tag = GRE
+				tag = LIB
+				tag = SAF
+				tag = PER
+				tag = CHI
+				tag = SIA
+				tag = AST
+				tag = NZL
+				tag = CAN
+				tag = RAJ
+				tag = CUB
+				tag = BOL
+				tag = PAN
+				tag = COL
+				tag = URG
+				tag = YUG
+				tag = ARG
+				tag = SPR
+				tag = ITA
+				tag = ROM
+				tag = GUA
+				tag = ELS
+				tag = HON
+				tag = NIC
+				tag = HAI
+				tag = PRU
+				tag = VEN
+				tag = PAR
+				tag = CHL
+				tag = DEN
+				tag = CZE
+				tag = ALB
+				tag = IRE
+				tag = FIN
+				tag = EST
+				tag = LAT
+				tag = LIT
+				tag = BUL
+				tag = TUR
+				tag = ETH
+				tag = MEX
+				tag = ECU
+				tag = DOM
+				tag = AUS
+				tag = HUN
+				tag = SOV
+				tag = AFG
+				tag = IRQ
+				tag = RVR
+			}
+		}
+		complete_effect = {
+			rv_lon_join_member = yes
+			custom_effect_tooltip = RV_LON_TT_JOIN
+		}
+	}
+}

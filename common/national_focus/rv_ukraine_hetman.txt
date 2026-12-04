@@ -1,0 +1,176 @@
+focus_tree = {
+	id = rv_ukraine_hetman_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = UKR
+		}
+	}
+	default = no
+
+	# 1. 두 국가, 두 세력
+	focus = {
+		id = UKR_two_states_two_powers
+		icon = GFX_goal_generic_major_alliance
+		x = 8
+		y = 0
+		cost = 8
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			custom_effect_tooltip = UKR_tt_two_powers
+		}
+	}
+
+	# 2. 많은 정당들..
+	focus = {
+		id = UKR_many_parties
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = UKR_two_states_two_powers }
+		x = 8
+		y = 1
+		cost = 7
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.03
+			custom_effect_tooltip = UKR_tt_many_parties
+		}
+	}
+
+	# 3. 그리고 두 나라..
+	focus = {
+		id = UKR_and_two_countries
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = UKR_many_parties }
+		x = 8
+		y = 2
+		cost = 7
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 25
+		}
+	}
+
+	# 4. 헤트만 칙령
+	focus = {
+		id = UKR_hetman_decree
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = UKR_and_two_countries }
+		x = 8
+		y = 3
+		cost = 8
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			set_country_flag = UKR_hetman_decree_issued
+			custom_effect_tooltip = UKR_tt_hetman_decree
+		}
+	}
+
+	# 5. 공화파와의 분쟁
+	focus = {
+		id = UKR_conflict_with_republicans
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = UKR_hetman_decree }
+		x = 8
+		y = 4
+		cost = 8
+		completion_reward = {
+			add_stability = -0.08
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = authoritarian
+				popularity = 0.05
+			}
+			set_country_flag = UKR_republican_conflict
+			country_event = { id = rv_ukr.1 days = 3 }
+		}
+	}
+
+	# 6a. 반대파 해산
+	focus = {
+		id = UKR_dissolve_opposition
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = UKR_conflict_with_republicans }
+		x = 5
+		y = 5
+		cost = 10
+		completion_reward = {
+			# 민주주의 정당 해산 — 인기도 0, 권위주의로 이전
+			set_popularities = {
+				authoritarian = 100
+				democratic = 0
+				fascism = 0
+				communism = 0
+				monarchism = 0
+			}
+			set_politics = {
+				ruling_party = authoritarian
+				elections_allowed = no
+			}
+			set_country_flag = UKR_opposition_dissolved
+			custom_effect_tooltip = UKR_tt_dissolve_opposition_red
+			add_stability = -0.05
+			add_political_power = 50
+		}
+	}
+
+	# 6b. 나라 안정
+	focus = {
+		id = UKR_stabilize_country
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = UKR_conflict_with_republicans }
+		x = 8
+		y = 5
+		cost = 8
+		completion_reward = {
+			add_stability = 0.12
+			add_political_power = 50
+			set_country_flag = UKR_country_stabilized
+		}
+	}
+
+	# 6c. 헤트만의 연설
+	focus = {
+		id = UKR_hetman_speech
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = UKR_conflict_with_republicans }
+		x = 11
+		y = 5
+		cost = 7
+		completion_reward = {
+			add_war_support = 0.08
+			add_political_power = 75
+			add_popularity = {
+				ideology = authoritarian
+				popularity = 0.10
+			}
+			set_country_flag = UKR_hetman_speech_done
+			country_event = { id = rv_ukr.2 days = 1 }
+		}
+	}
+
+	# 7. 모든것이 안정적이다 (세 중점 모두 필요)
+	focus = {
+		id = UKR_everything_is_stable
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = UKR_dissolve_opposition }
+		prerequisite = { focus = UKR_stabilize_country }
+		prerequisite = { focus = UKR_hetman_speech }
+		x = 8
+		y = 6
+		cost = 10
+		completion_reward = {
+			add_stability = 0.15
+			add_political_power = 100
+			add_war_support = 0.05
+			set_country_flag = UKR_fully_stable
+			custom_effect_tooltip = UKR_tt_everything_stable
+		}
+	}
+}

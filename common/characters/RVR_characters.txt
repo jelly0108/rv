@@ -1,0 +1,137 @@
+characters = {
+
+	# 알렉산드르 케렌스키 — 시작 / 민주·SR 루트
+	RUS_alexander_kerensky = {
+		name = RUS_alexander_kerensky
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_alexander_kerensky"
+			}
+		}
+		country_leader = {
+			ideology = liberalism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 보리스 사빈코프 — 보즈드 / 파시즘
+	RUS_boris_savinkov = {
+		name = RUS_boris_savinkov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_boris_savinkov"
+			}
+		}
+		country_leader = {
+			ideology = fascism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 파벨 밀류코프 — 입헌민주당
+	RUS_pavel_milyukov = {
+		name = RUS_pavel_milyukov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_pavel_milyukov"
+			}
+		}
+		country_leader = {
+			ideology = liberalism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 율리 마르토프 — 멘셰비키
+	RUS_juli_martov = {
+		name = RUS_juli_martov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_juli_martov"
+			}
+		}
+		country_leader = {
+			ideology = social_democracy_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 드미트리 파블로비치 로마노프 — 국민당 / 차르
+	RUS_dmitri_romanov = {
+		name = RUS_dmitri_romanov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_dmitri_romanov"
+			}
+		}
+		country_leader = {
+			ideology = monarchism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 키릴 블라디미로비치 로마노프
+	RUS_kirill_romanov = {
+		name = RUS_kirill_romanov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_kirill_romanov"
+			}
+		}
+		country_leader = {
+			ideology = monarchism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 알렉세이 2세
+	RUS_alexei_ii = {
+		name = RUS_alexei_ii
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_alexei_ii"
+			}
+		}
+		country_leader = {
+			ideology = monarchism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 니콜라이 2세 — 교착 루트
+	RUS_nicholas_ii = {
+		name = RUS_nicholas_ii
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_nicholas_ii"
+			}
+		}
+		country_leader = {
+			ideology = monarchism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+
+	# 표트르 사비츠키 — 유라시아당
+	RUS_pyotr_savitsky = {
+		name = RUS_pyotr_savitsky
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_RUS_pyotr_savitsky"
+			}
+		}
+		country_leader = {
+			ideology = authoritarianism_subtype
+			traits = { }
+			expire = "1965.1.1"
+		}
+	}
+}

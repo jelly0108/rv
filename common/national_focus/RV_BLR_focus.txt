@@ -1,0 +1,120 @@
+focus_tree = {
+    id = RV_BLR_election_tree
+    country = { factor = 0 modifier = { add = 10 tag = BLR } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+
+    focus = {
+        id = RV_BLR_Elections
+        icon = GFX_goal_generic_political_reform
+        x = 5 y = 0
+        cost = 10
+        completion_reward = { country_event = { id = RV_BLR.1 days = 1 } }
+    }
+    focus = {
+        id = RV_BLR_Soviet_Border_Dispute
+        icon = GFX_goal_generic_territory_or_war
+        x = 5 y = 1
+        prerequisite = { focus = RV_BLR_Elections }
+        cost = 10
+        completion_reward = { country_event = { id = RV_BLR.2 days = 1 } }
+    }
+    focus = {
+        id = RV_BLR_Cancel_Elections
+        icon = GFX_goal_generic_political_pressure
+        x = 5 y = 2
+        prerequisite = { focus = RV_BLR_Soviet_Border_Dispute }
+        cost = 10
+        completion_reward = { country_event = { id = RV_BLR.3 days = 1 } }
+    }
+    focus = {
+        id = RV_BLR_Government_Action
+        icon = GFX_goal_generic_political_reform
+        x = 3 y = 3
+        prerequisite = { focus = RV_BLR_Cancel_Elections }
+        cost = 10
+        completion_reward = { set_country_flag = RV_BLR_government_action }
+    }
+    focus = {
+        id = RV_BLR_Extend_Term
+        icon = GFX_goal_generic_national_unity
+        x = 7 y = 3
+        prerequisite = { focus = RV_BLR_Cancel_Elections }
+        cost = 10
+        completion_reward = { set_country_flag = RV_BLR_term_extended }
+    }
+    focus = {
+        id = RV_BLR_Another_Path
+        icon = GFX_goal_generic_political_reform
+        x = 5 y = 4
+        prerequisite = { focus = RV_BLR_Government_Action focus = RV_BLR_Extend_Term }
+        cost = 10
+        available = { has_country_flag = RV_BLR_government_action has_country_flag = RV_BLR_term_extended }
+        completion_reward = {
+            country_event = { id = RV_BLR.4 days = 3 }
+        }
+    }
+}
+
+focus_tree = {
+    id = RV_BLR_martial_tree
+    country = { factor = 0 modifier = { add = 10 tag = BLR } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+    focus = {
+        id = RV_BLR_Martial_Law
+        icon = GFX_goal_generic_army_doctrines
+        x = 5 y = 0
+        cost = 10
+        completion_reward = { add_stability = -0.05 add_war_support = 0.10 }
+    }
+    focus = {
+        id = RV_BLR_Increase_Armaments
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 5 y = 1
+        prerequisite = { focus = RV_BLR_Martial_Law }
+        cost = 10
+        completion_reward = { add_ideas = RV_BLR_Military_Buildup }
+    }
+    focus = {
+        id = RV_BLR_Minsk_Garrison
+        icon = GFX_goal_generic_construct_military
+        x = 3 y = 2
+        prerequisite = { focus = RV_BLR_Increase_Armaments }
+        cost = 10
+        completion_reward = { set_country_flag = RV_BLR_minsk_guard }
+    }
+    focus = {
+        id = RV_BLR_Army
+        icon = GFX_goal_generic_allies_build_infantry
+        x = 7 y = 2
+        prerequisite = { focus = RV_BLR_Increase_Armaments }
+        cost = 10
+        completion_reward = { set_country_flag = RV_BLR_army_ready }
+    }
+    focus = {
+        id = RV_BLR_Prepare_Next_War
+        icon = GFX_goal_generic_major_war
+        x = 5 y = 3
+        prerequisite = { focus = RV_BLR_Minsk_Garrison focus = RV_BLR_Army }
+        cost = 10
+        available = { has_country_flag = RV_BLR_minsk_guard has_country_flag = RV_BLR_army_ready }
+        completion_reward = { add_war_support = 0.10 }
+    }
+    focus = {
+        id = RV_BLR_Control_Press
+        icon = GFX_goal_generic_propaganda
+        x = 5 y = 4
+        prerequisite = { focus = RV_BLR_Prepare_Next_War }
+        cost = 10
+        completion_reward = { add_stability = -0.03 set_country_flag = RV_BLR_press_controlled }
+    }
+    focus = {
+        id = RV_BLR_Destroy_Commune
+        icon = GFX_goal_generic_occupy_states
+        x = 5 y = 5
+        prerequisite = { focus = RV_BLR_Control_Press }
+        cost = 10
+        completion_reward = { country_event = { id = RV_BLR.5 days = 1 } }
+    }
+}

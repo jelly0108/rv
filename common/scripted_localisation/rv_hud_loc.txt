@@ -1,0 +1,28 @@
+defined_text = {
+	name = RV_HUD_LEADER
+	text = {
+		localization_key = "[Root.GetLeader]"
+	}
+}
+defined_text = {
+	name = RV_HUD_PARTY
+	text = {
+		localization_key = "[Root.GetRulingParty]"
+	}
+}
+defined_text = {
+	name = RV_HUD_IDEOLOGY
+	text = {
+		localization_key = "[Root.GetRulingIdeology]"
+	}
+}
+defined_text = {
+	name = RV_HUD_ELECTION
+	text = {
+		trigger = { has_elections = yes }
+		localization_key = RV_HUD_NEXT_ELECTION
+	}
+	text = {
+		localization_key = RV_HUD_NO_ELECTION
+	}
+}

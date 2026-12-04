@@ -1,0 +1,17 @@
+characters = {
+	ASI_nestor_makhno = {
+		name = ASI_nestor_makhno
+		portraits = {
+			civilian = {
+				large = "GFX_ASI_nestor_makhno"
+			}
+		}
+		country_leader = {
+			ideology = national_anarchism
+			traits = {
+				ASI_voice_of_anarchy
+			}
+			desc = ASI_nestor_makhno_desc
+		}
+	}
+}

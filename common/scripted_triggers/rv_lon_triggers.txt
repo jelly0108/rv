@@ -1,0 +1,19 @@
+rv_is_lon_member = {
+	has_country_flag = rv_lon_member
+	has_global_flag = rv_lon_active
+}
+
+rv_is_lon_great_power = {
+	OR = {
+		tag = ENG
+		tag = USA
+		tag = FRA
+		tag = ITA
+	}
+	has_global_flag = rv_lon_active
+}
+
+rv_lon_can_mediate = {
+	has_global_flag = rv_lon_active
+	check_variable = { global.rv_lon_diplomacy > 69 }
+}

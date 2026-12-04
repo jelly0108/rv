@@ -1,0 +1,129 @@
+bookmarks = {
+	bookmark = {
+		name = "GATHERING_STORM_NAME"
+		desc = "GATHERING_STORM_DESC"
+		date = 1936.1.1
+		picture = "GFX_select_your_country"
+		default_country = "RVR"
+		default = yes
+
+		# ==================================================
+		# 1. 뮌헨 조약 (Munich Treaty) — 전부 Coming Soon
+		# ==================================================
+		"GER" = {
+			minor = yes
+			history = "BM_MUNICH_GER_DESC"
+			ideology = fascism
+		}
+		"POL" = {
+			minor = yes
+			history = "BM_COMING_SOON_DESC"
+			ideology = neutrality
+		}
+		"UKR" = {
+			minor = yes
+			history = "BM_COMING_SOON_DESC"
+			ideology = democratic
+		}
+		"BLR" = {
+			minor = yes
+			history = "BM_COMING_SOON_DESC"
+			ideology = democratic
+		}
+
+		# ==================================================
+		# 2. 나폴리 조약 (Naples Treaty) — 전부 Coming Soon
+		# ==================================================
+		"ENG" = {
+			minor = yes
+			history = "BM_NAPLES_ENG_DESC"
+			ideology = democratic
+		}
+		"FRA" = {
+			minor = yes
+			history = "BM_NAPLES_FRA_DESC"
+			ideology = democratic
+		}
+		"ITA" = {
+			minor = yes
+			history = "BM_NAPLES_ITA_DESC"
+			ideology = fascism
+		}
+
+		# ==================================================
+		# 3. 러시아 내전 (Russian Civil War) — 플레이 가능
+		# ==================================================
+		"SOV" = {
+			minor = no
+			history = "BM_RCW_SOV_DESC"
+			ideology = communism
+		}
+		"RVR" = {
+			minor = no
+			history = "RVR_GATHERING_STORM_DESC"
+			ideology = democratic
+		}
+		"ASI" = {
+			minor = no
+			history = "ASI_GATHERING_STORM_DESC"
+			ideology = anarchism
+		}
+
+		# ==================================================
+		# 4. 중국 군벌 — 전부 Coming Soon
+		# ==================================================
+		"CHI" = {
+			minor = yes
+			history = "BM_CHI_WARLORDS_DESC"
+			ideology = neutrality
+		}
+		"NGU" = {
+			minor = yes
+			history = "BM_NGU_DESC"
+			ideology = authoritarian
+		}
+		"GGO" = {
+			minor = yes
+			history = "BM_GGO_DESC"
+			ideology = authoritarian
+		}
+		"MAN" = {
+			minor = yes
+			history = "BM_COMING_SOON_DESC"
+			ideology = fascism
+		}
+		"SIK" = {
+			minor = yes
+			history = "BM_COMING_SOON_DESC"
+			ideology = neutrality
+		}
+		"XSM" = {
+			minor = yes
+			history = "BM_COMING_SOON_DESC"
+			ideology = neutrality
+		}
+
+		# ==================================================
+		# 5. 태평양 — 미국 Coming Soon / 일본·한국 플레이
+		# ==================================================
+		"USA" = {
+			minor = yes
+			history = "BM_USA_DESC"
+			ideology = democratic
+		}
+		"JAP" = {
+			minor = no
+			history = "BM_JAP_DESC"
+			ideology = fascism
+		}
+		"KOR" = {
+			minor = no
+			history = "KOR_GATHERING_STORM_DESC"
+			ideology = authoritarian
+		}
+
+		effect = {
+			randomize_weather = 22345
+		}
+	}
+}

@@ -1,0 +1,153 @@
+rv_russia_civil_category = {
+
+	rv_seize_vladivostok = {
+		icon = generic_nationalism
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = RVR }
+		available = {
+			has_country_flag = rv_southern_coup_unlocked
+			NOT = { has_country_flag = rv_savinkov_won }
+			NOT = { has_country_flag = rv_republicans_won }
+		}
+		visible = {
+			has_country_flag = rv_southern_coup_unlocked
+		}
+		complete_effect = {
+			set_country_flag = rv_seized_vlad
+			custom_effect_tooltip = RVR_tt_seize_vlad
+		}
+	}
+
+	rv_seize_capital = {
+		icon = generic_nationalism
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		allowed = { tag = RVR }
+		available = {
+			has_country_flag = rv_southern_coup_unlocked
+			NOT = { has_country_flag = rv_savinkov_won }
+			NOT = { has_country_flag = rv_republicans_won }
+		}
+		visible = {
+			has_country_flag = rv_southern_coup_unlocked
+		}
+		complete_effect = {
+			set_country_flag = rv_seized_capital
+			custom_effect_tooltip = RVR_tt_seize_cap
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					has_country_flag = rv_seized_vlad
+					has_country_flag = rv_seized_capital
+				}
+				set_country_flag = rv_republicans_won
+				clr_country_flag = rv_southern_coup_unlocked
+				custom_effect_tooltip = RVR_tt_republic_win
+			}
+		}
+	}
+
+	rv_savinkov_hold = {
+		icon = generic_political_actions
+		cost = 0
+		days_mission_timeout = 100
+		fire_only_once = yes
+		activation = {
+			has_country_flag = rv_southern_coup_unlocked
+			NOT = { has_country_flag = rv_republicans_won }
+			NOT = { has_country_flag = rv_savinkov_won }
+		}
+		available = {
+			always = no
+		}
+		cancel_trigger = {
+			OR = {
+				has_country_flag = rv_republicans_won
+				has_country_flag = rv_savinkov_won
+			}
+		}
+		timeout_effect = {
+			set_country_flag = rv_savinkov_won
+			clr_country_flag = rv_southern_coup_unlocked
+			custom_effect_tooltip = RVR_tt_savinkov_win
+		}
+	}
+}
+
+rv_russia_election_category = {
+
+	rv_campaign_sr = {
+		icon = generic_political_actions
+		cost = 40
+		days_re_enable = 15
+		allowed = { tag = RVR }
+		available = { has_country_flag = rv_election_open }
+		visible = { has_country_flag = rv_election_open }
+		complete_effect = {
+			add_to_variable = { rv_elec_sr = 10 }
+			custom_effect_tooltip = RVR_tt_campaign_sr
+		}
+	}
+	rv_campaign_national = {
+		icon = generic_political_actions
+		cost = 40
+		days_re_enable = 15
+		allowed = { tag = RVR }
+		available = { has_country_flag = rv_election_open }
+		visible = { has_country_flag = rv_election_open }
+		complete_effect = {
+			add_to_variable = { rv_elec_nat = 10 }
+			custom_effect_tooltip = RVR_tt_campaign_nat
+		}
+	}
+	rv_campaign_eurasia = {
+		icon = generic_political_actions
+		cost = 40
+		days_re_enable = 15
+		allowed = { tag = RVR }
+		available = { has_country_flag = rv_election_open }
+		visible = { has_country_flag = rv_election_open }
+		complete_effect = {
+			add_to_variable = { rv_elec_eur = 10 }
+			custom_effect_tooltip = RVR_tt_campaign_eur
+		}
+	}
+
+	rv_hold_election = {
+		icon = generic_form_nation
+		cost = 50
+		fire_only_once = yes
+		allowed = { tag = RVR }
+		available = {
+			has_country_flag = rv_election_open
+		}
+		visible = { has_country_flag = rv_election_open }
+		complete_effect = {
+			if = {
+				limit = {
+					check_variable = { rv_elec_sr > rv_elec_nat }
+					check_variable = { rv_elec_sr > rv_elec_eur }
+				}
+				set_country_flag = rv_election_kerensky
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			else_if = {
+				limit = {
+					check_variable = { rv_elec_nat > rv_elec_sr }
+					check_variable = { rv_elec_nat > rv_elec_eur }
+				}
+				set_country_flag = rv_election_dmitri
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+			}
+			else = {
+				set_country_flag = rv_election_pyotr
+			}
+			clr_country_flag = rv_election_open
+			custom_effect_tooltip = RVR_tt_election_done
+		}
+	}
+}

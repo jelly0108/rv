@@ -1,0 +1,664 @@
+focus_tree = {
+	id = rv_russian_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = RVR
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 2000 }
+
+	# ===== 케렌스키 내각 =====
+	focus = {
+		id = RVR_kerensky_cabinet
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 0
+		cost = 10
+		available = {
+			has_country_leader = { character = RUS_alexander_kerensky ruling_only = yes }
+		}
+		bypass = {
+			NOT = { has_country_leader = { character = RUS_alexander_kerensky ruling_only = yes } }
+		}
+		cancel = {
+			NOT = { has_country_leader = { character = RUS_alexander_kerensky ruling_only = yes } }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = RVR_tt_kerensky_cabinet
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	# ===== 사빈코프의 정부 (중점 트리 리셋용 루트) =====
+	focus = {
+		id = RVR_savinkov_government
+		icon = GFX_goal_support_fascism
+		x = 20
+		y = 0
+		cost = 0
+		available = {
+			has_country_leader = { character = RUS_boris_savinkov ruling_only = yes }
+		}
+		completion_reward = {
+			add_stability = -0.05
+			custom_effect_tooltip = RVR_tt_savinkov_gov
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = RVR_fate_of_republicans
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = RVR_savinkov_government }
+		x = 18
+		y = 1
+		cost = 5
+		completion_reward = {
+			country_event = { id = rv_russia.1 hours = 6 }
+			custom_effect_tooltip = RVR_tt_fate_republicans
+		}
+	}
+
+	focus = {
+		id = RVR_new_constitution
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = RVR_savinkov_government }
+		x = 22
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_stability = -0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = RVR_southern_coup
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = RVR_fate_of_republicans }
+		prerequisite = { focus = RVR_new_constitution }
+		x = 20
+		y = 2
+		cost = 10
+		completion_reward = {
+			set_country_flag = rv_southern_coup_unlocked
+			custom_effect_tooltip = RVR_tt_southern_coup
+		}
+	}
+
+	# ===== 공화파 승리 루트 =====
+	focus = {
+		id = RVR_republican_victory
+		icon = GFX_goal_support_democracy
+		x = 8
+		y = 0
+		cost = 0
+		available = {
+			has_country_flag = rv_republicans_won
+		}
+		completion_reward = {
+			add_stability = 0.30
+			country_event = { id = rv_russia.2 days = 1 }
+		}
+	}
+
+	focus = {
+		id = RVR_alash_problem
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = RVR_republican_victory }
+		x = 6
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_ideas = RVR_nationality_law
+		}
+	}
+
+	focus = {
+		id = RVR_free_army
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = RVR_republican_victory }
+		x = 10
+		y = 1
+		cost = 5
+		completion_reward = {
+			408 = {
+				create_unit = {
+					division = "division_template = \"Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 0.8"
+					owner = RVR
+					count = 6
+				}
+			}
+			custom_effect_tooltip = RVR_tt_free_army
+		}
+	}
+
+	focus = {
+		id = RVR_election
+		icon = GFX_goal_generic_elections
+		prerequisite = { focus = RVR_alash_problem }
+		prerequisite = { focus = RVR_free_army }
+		x = 8
+		y = 2
+		cost = 10
+		completion_reward = {
+			set_country_flag = rv_election_open
+			custom_effect_tooltip = RVR_tt_election
+		}
+	}
+
+	# 선거 결과 자동 해금
+	focus = {
+		id = RVR_kerensky_reinstated
+		icon = GFX_goal_support_democracy
+		x = 4
+		y = 4
+		cost = 0
+		available = {
+			has_country_flag = rv_election_kerensky
+			has_government = democratic
+		}
+		completion_reward = {
+			country_event = { id = rv_russia.3 hours = 6 }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = RVR_national_party_win
+		icon = GFX_goal_tfv_strengthen_monarchy
+		x = 12
+		y = 4
+		cost = 0
+		available = {
+			has_country_flag = rv_election_dmitri
+		}
+		completion_reward = {
+			country_event = { id = rv_russia.4 hours = 6 }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = RVR_eurasia_party_win
+		icon = GFX_goal_generic_position_armies
+		x = 16
+		y = 4
+		cost = 0
+		available = {
+			has_country_flag = rv_election_pyotr
+		}
+		completion_reward = {
+			custom_effect_tooltip = RVR_tt_eurasia_wip
+		}
+	}
+
+	# ===== 케렌스키 중점 가지 =====
+	focus = {
+		id = RVR_kerensky_victory
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = RVR_kerensky_reinstated }
+		x = 4
+		y = 5
+		cost = 10
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = RVR_revolution_eternal
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = RVR_kerensky_victory }
+		x = 4
+		y = 6
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = RVR_lab_invest
+		icon = GFX_focus_research
+		prerequisite = { focus = RVR_revolution_eternal }
+		x = 2
+		y = 7
+		cost = 10
+		completion_reward = {
+			add_tech_bonus = {
+				name = research_bonus
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+	focus = {
+		id = RVR_festival_day
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = RVR_revolution_eternal }
+		x = 4
+		y = 7
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = RVR_load_guns
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = RVR_revolution_eternal }
+		x = 6
+		y = 7
+		cost = 10
+		completion_reward = {
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = RVR_factory_support
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = RVR_lab_invest }
+		x = 2
+		y = 8
+		cost = 10
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_tech_building = { industrial_complex = 1 }
+			}
+		}
+	}
+	focus = {
+		id = RVR_corporate_support
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = RVR_factory_support }
+		x = 2
+		y = 9
+		cost = 10
+		completion_reward = {
+			add_ideas = RVR_corporate_support_idea
+		}
+	}
+	focus = {
+		id = RVR_peoples_law
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = RVR_festival_day }
+		x = 4
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = RVR_dissolve_rpp
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = RVR_peoples_law }
+		x = 4
+		y = 9
+		cost = 10
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = -0.15 }
+			custom_effect_tooltip = RVR_tt_dissolve_rpp
+		}
+	}
+	focus = {
+		id = RVR_red_threat
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = RVR_load_guns }
+		x = 6
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = RVR_army_return
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = RVR_red_threat }
+		x = 6
+		y = 9
+		cost = 10
+		completion_reward = {
+			army_experience = 50
+			add_manpower = 50000
+		}
+	}
+	focus = {
+		id = RVR_prepare_rj_war_demo
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = RVR_corporate_support }
+		prerequisite = { focus = RVR_dissolve_rpp }
+		prerequisite = { focus = RVR_army_return }
+		x = 4
+		y = 10
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.10
+			add_timed_idea = { idea = RVR_rj_war_prep days = 365 }
+		}
+	}
+
+	# ===== 국민당 중점 =====
+	focus = {
+		id = RVR_monarchy_vote
+		icon = GFX_goal_tfv_strengthen_monarchy
+		prerequisite = { focus = RVR_national_party_win }
+		x = 12
+		y = 5
+		cost = 10
+		completion_reward = {
+			country_event = { id = rv_russia.5 hours = 6 }
+		}
+	}
+	focus = {
+		id = RVR_tsar_kirill
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = RVR_monarchy_vote }
+		mutually_exclusive = { focus = RVR_tsar_dmitri }
+		x = 10
+		y = 6
+		cost = 10
+		completion_reward = {
+			set_country_flag = rv_tsar_kirill
+			custom_effect_tooltip = RVR_tt_kirill
+		}
+	}
+	focus = {
+		id = RVR_tsar_dmitri
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = RVR_monarchy_vote }
+		mutually_exclusive = { focus = RVR_tsar_kirill }
+		x = 14
+		y = 6
+		cost = 10
+		completion_reward = {
+			set_country_flag = rv_tsar_dmitri
+			custom_effect_tooltip = RVR_tt_dmitri
+		}
+	}
+	focus = {
+		id = RVR_palace_buildings
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = RVR_tsar_kirill focus = RVR_tsar_dmitri }
+		x = 10
+		y = 7
+		cost = 10
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = RVR_imperial_law_prep
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = RVR_tsar_kirill focus = RVR_tsar_dmitri }
+		x = 12
+		y = 7
+		cost = 10
+		completion_reward = {
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = RVR_guard
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = RVR_tsar_kirill focus = RVR_tsar_dmitri }
+		x = 14
+		y = 7
+		cost = 10
+		completion_reward = {
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = RVR_royal_university
+		icon = GFX_focus_research
+		prerequisite = { focus = RVR_palace_buildings }
+		x = 10
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = RVR_expand_business
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = RVR_royal_university }
+		x = 10
+		y = 9
+		cost = 10
+		completion_reward = {
+			add_ideas = RVR_royal_business
+		}
+	}
+	focus = {
+		id = RVR_dissolve_rpp_mon
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = RVR_imperial_law_prep }
+		x = 12
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = -0.20 }
+		}
+	}
+	focus = {
+		id = RVR_imperial_law_pass
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = RVR_dissolve_rpp_mon }
+		x = 12
+		y = 9
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = RVR_army_return_mon
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = RVR_guard }
+		x = 14
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_manpower = 40000
+		}
+	}
+	focus = {
+		id = RVR_for_the_tsar
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = RVR_army_return_mon }
+		x = 14
+		y = 9
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = RVR_tsar_glory_rj
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = RVR_expand_business }
+		prerequisite = { focus = RVR_imperial_law_pass }
+		prerequisite = { focus = RVR_for_the_tsar }
+		x = 12
+		y = 10
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.10
+			add_timed_idea = { idea = RVR_rj_war_prep days = 365 }
+		}
+	}
+
+	# ===== 보즈드 승리 루트 =====
+	focus = {
+		id = RVR_vozhd_victory
+		icon = GFX_goal_support_fascism
+		x = 26
+		y = 0
+		cost = 0
+		available = {
+			has_country_flag = rv_savinkov_won
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = RVR_cossack_loyalty
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = RVR_vozhd_victory }
+		x = 24
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_ideas = RVR_cossack_loyalty
+		}
+	}
+	focus = {
+		id = RVR_loyal_army
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = RVR_vozhd_victory }
+		x = 28
+		y = 1
+		cost = 10
+		completion_reward = {
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = RVR_heroize_rpp
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = RVR_cossack_loyalty }
+		prerequisite = { focus = RVR_loyal_army }
+		x = 26
+		y = 2
+		cost = 10
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+		}
+	}
+	focus = {
+		id = RVR_construction_law
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = RVR_heroize_rpp }
+		x = 24
+		y = 3
+		cost = 10
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+	focus = {
+		id = RVR_vozhd_cabinet
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = RVR_heroize_rpp }
+		x = 26
+		y = 3
+		cost = 10
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = RVR_loyal_army_inner
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = RVR_heroize_rpp }
+		x = 28
+		y = 3
+		cost = 10
+		completion_reward = {
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = RVR_vozhd_research
+		icon = GFX_focus_research
+		prerequisite = { focus = RVR_construction_law }
+		x = 24
+		y = 4
+		cost = 10
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = RVR_five_year_plan
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = RVR_vozhd_research }
+		x = 24
+		y = 5
+		cost = 10
+		completion_reward = {
+			add_ideas = RVR_five_year_plan
+		}
+	}
+	focus = {
+		id = RVR_loyal_advisors
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = RVR_vozhd_cabinet }
+		x = 26
+		y = 4
+		cost = 10
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = RVR_declare_russian_state
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = RVR_loyal_advisors }
+		x = 26
+		y = 5
+		cost = 10
+		completion_reward = {
+			set_cosmetic_tag = RVR_russian_state
+			custom_effect_tooltip = RVR_tt_russian_state
+		}
+	}
+	focus = {
+		id = RVR_loyal_generals
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = RVR_loyal_army_inner }
+		x = 28
+		y = 4
+		cost = 10
+		completion_reward = {
+			army_experience = 40
+		}
+	}
+	focus = {
+		id = RVR_vozhd_marshal
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = RVR_loyal_generals }
+		x = 28
+		y = 5
+		cost = 10
+		completion_reward = {
+			custom_effect_tooltip = RVR_tt_vozhd_marshal
+			set_country_flag = rv_savinkov_marshal
+		}
+	}
+	focus = {
+		id = RVR_prepare_japan_vozhd
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = RVR_five_year_plan }
+		prerequisite = { focus = RVR_declare_russian_state }
+		prerequisite = { focus = RVR_vozhd_marshal }
+		x = 26
+		y = 6
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.10
+			add_timed_idea = { idea = RVR_rj_war_prep days = 365 }
+		}
+	}
+}

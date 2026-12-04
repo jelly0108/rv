@@ -1,0 +1,117 @@
+focus_tree = {
+    id = RV_GER_tree
+    country = { factor = 0 modifier = { add = 10 tag = GER } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1200 }
+
+    focus = {
+        id = RV_GER_Drexler_Cabinet
+        icon = GFX_goal_generic_political_pressure
+        x = 10 y = 0
+        cost = 10
+        completion_reward = { add_political_power = 75 set_country_flag = RV_GER_drexler_cabinet }
+    }
+    focus = {
+        id = RV_GER_Central_Leader
+        icon = GFX_goal_generic_political_reform
+        x = 8 y = 1
+        prerequisite = { focus = RV_GER_Drexler_Cabinet }
+        cost = 10
+        completion_reward = { set_country_flag = RV_GER_central_leader }
+    }
+    focus = {
+        id = RV_GER_Bavarian_Leader
+        icon = GFX_goal_generic_national_unity
+        x = 12 y = 1
+        prerequisite = { focus = RV_GER_Drexler_Cabinet }
+        cost = 10
+        completion_reward = { set_country_flag = RV_GER_bavarian_leader }
+    }
+    focus = {
+        id = RV_GER_Federal_National_State
+        icon = GFX_goal_generic_political_pressure
+        x = 10 y = 2
+        prerequisite = { focus = RV_GER_Central_Leader focus = RV_GER_Bavarian_Leader }
+        cost = 10
+        completion_reward = {
+            set_country_flag = RV_GER_federal_national_state
+            add_stability = 0.05
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = RV_GER_Eastern_Defense_Line
+        icon = GFX_goal_generic_construct_military
+        x = 5 y = 3
+        prerequisite = { focus = RV_GER_Federal_National_State }
+        cost = 10
+        completion_reward = { add_army_experience = 15 add_ideas = RV_GER_Eastern_Defense }
+    }
+    focus = {
+        id = RV_GER_Support_Belarus
+        icon = GFX_goal_generic_occupy_states
+        x = 5 y = 4
+        prerequisite = { focus = RV_GER_Eastern_Defense_Line }
+        cost = 10
+        completion_reward = { country_event = { id = RV_GER.1 days = 1 } }
+    }
+    focus = {
+        id = RV_GER_SS
+        icon = GFX_goal_generic_secret_weapon
+        x = 5 y = 5
+        prerequisite = { focus = RV_GER_Support_Belarus }
+        cost = 10
+        completion_reward = { add_ideas = RV_GER_Security_Service add_political_power = 50 }
+    }
+    focus = {
+        id = RV_GER_Cabinet_Reform
+        icon = GFX_goal_generic_improve_relations
+        x = 5 y = 6
+        prerequisite = { focus = RV_GER_SS }
+        cost = 10
+        completion_reward = { set_country_flag = RV_GER_cabinet_reformed add_stability = 0.05 }
+    }
+
+    focus = {
+        id = RV_GER_Anschluss
+        icon = GFX_goal_generic_territory_or_war
+        x = 15 y = 3
+        prerequisite = { focus = RV_GER_Federal_National_State }
+        cost = 10
+        completion_reward = { add_war_support = 0.05 }
+    }
+    focus = {
+        id = RV_GER_Sudetenland
+        icon = GFX_goal_generic_demand_territory
+        x = 15 y = 4
+        prerequisite = { focus = RV_GER_Anschluss }
+        cost = 10
+        completion_reward = { add_political_power = 50 }
+    }
+    focus = {
+        id = RV_GER_Nordic_Dominance
+        icon = GFX_goal_generic_major_war
+        x = 15 y = 5
+        prerequisite = { focus = RV_GER_Sudetenland }
+        cost = 10
+        completion_reward = { add_army_experience = 20 add_war_support = 0.05 }
+    }
+    focus = {
+        id = RV_GER_Benelux_Pressure
+        icon = GFX_goal_generic_demand_territory
+        x = 15 y = 6
+        prerequisite = { focus = RV_GER_Nordic_Dominance }
+        cost = 10
+        completion_reward = { set_country_flag = RV_GER_benelux_pressure }
+    }
+    focus = {
+        id = RV_GER_War_Renewed
+        icon = GFX_goal_generic_total_war
+        x = 10 y = 7
+        prerequisite = { focus = RV_GER_Cabinet_Reform focus = RV_GER_Benelux_Pressure }
+        cost = 10
+        available = { has_country_flag = RV_GER_cabinet_reformed has_country_flag = RV_GER_benelux_pressure }
+        completion_reward = { country_event = { id = RV_GER.2 days = 1 } }
+    }
+}

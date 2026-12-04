@@ -1,0 +1,80 @@
+political_actions = {
+
+	# 1. 만주 확장 디시전
+	KOR_expand_into_manchuria = {
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			tag = KOR
+		}
+		
+		available = {
+			has_country_flag = KOR_unlock_imperial_expansion_decisions
+			has_political_power > 49
+			command_power > 19
+		}
+		
+		cost = 50
+		fire_only_once = yes
+		
+		complete_effect = {
+			add_political_power = -50
+			hidden_effect = { add_command_power = -20 }
+			country_event = { id = korea_expansion_events.1 }
+		}
+		
+		ai_will_do = { factor = 200 }
+	}
+
+	# 2. 몽골 확장 디시전
+	KOR_expand_into_mongolia = {
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			tag = KOR
+		}
+		
+		available = {
+			has_country_flag = KOR_unlock_imperial_expansion_decisions
+			has_political_power > 49
+			command_power > 19
+		}
+		
+		cost = 50
+		fire_only_once = yes
+		
+		complete_effect = {
+			add_political_power = -50
+			hidden_effect = { add_command_power = -20 }
+			country_event = { id = korea_expansion_events.2 }
+		}
+		
+		ai_will_do = { factor = 200 }
+	}
+
+	# 3. 북양정부(산서군벌) 확장 디시전
+	KOR_expand_into_beiyang = {
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			tag = KOR
+		}
+		
+		available = {
+			has_country_flag = KOR_unlock_imperial_expansion_decisions
+			has_political_power > 49
+			command_power > 19
+		}
+		
+		cost = 50
+		fire_only_once = yes
+		
+		complete_effect = {
+			add_political_power = -50
+			hidden_effect = { add_command_power = -20 }
+			country_event = { id = korea_expansion_events.3 }
+		}
+		
+		ai_will_do = { factor = 200 }
+	}
+}

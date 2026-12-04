@@ -1,0 +1,58 @@
+rv_parliament_category = {
+	icon = generic_political_actions
+	priority = 200
+	visible = {
+		OR = {
+			tag = RVR
+			tag = KOR
+			tag = ASI
+			tag = JAP
+			tag = SOV
+		}
+	}
+}
+
+rv_bills_category = {
+	icon = generic_political_actions
+	priority = 195
+	visible = {
+		has_country_flag = rv_parliament_enabled
+		OR = {
+			tag = RVR
+			tag = KOR
+			tag = ASI
+			tag = JAP
+			tag = SOV
+		}
+	}
+}
+
+rv_lon_category = {
+	icon = generic_form_nation
+	priority = 190
+	visible = {
+		is_subject = no
+	}
+}
+
+rv_international_category = {
+	icon = generic_political_actions
+	priority = 185
+	visible = {
+		OR = {
+			has_government = communism
+			has_government = anarchism
+		}
+	}
+}
+
+rv_berlin_category = {
+	icon = generic_fascism_drift
+	priority = 180
+	visible = {
+		OR = {
+			tag = GER
+			is_in_faction_with = GER
+		}
+	}
+}

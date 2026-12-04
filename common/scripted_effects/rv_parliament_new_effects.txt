@@ -1,0 +1,221 @@
+# Russian Victory — Parliament (focus-driven bills + party cooperation)
+
+rv_parliament_clear = {
+	clr_country_flag = rv_parliament_enabled
+	clr_country_flag = rv_bill_active
+	clr_country_flag = rv_bill_just_passed
+	clr_country_flag = rv_bill_failed
+	clear_variable = rv_seat_p1
+	clear_variable = rv_seat_p2
+	clear_variable = rv_seat_p3
+	clear_variable = rv_seat_p4
+	clear_variable = rv_seat_p5
+	clear_variable = rv_seat_total
+	clear_variable = rv_bill_progress
+	clear_variable = rv_bill_disrupt1
+	clear_variable = rv_bill_disrupt2
+	clear_variable = rv_bill_disrupt3
+}
+
+rv_init_parliament_sov = {
+	set_country_flag = rv_parliament_enabled
+	set_variable = { rv_seat_p1 = 120 }
+	set_variable = { rv_seat_p2 = 80 }
+	set_variable = { rv_seat_p3 = 70 }
+	set_variable = { rv_seat_p4 = 50 }
+	set_variable = { rv_seat_p5 = 0 }
+	set_variable = { rv_seat_total = 320 }
+	set_variable = { rv_bill_progress = 0 }
+	set_variable = { rv_bill_disrupt1 = 0 }
+	set_variable = { rv_bill_disrupt2 = 0 }
+	set_variable = { rv_bill_disrupt3 = 0 }
+}
+rv_init_parliament_rvr = {
+	set_country_flag = rv_parliament_enabled
+	set_variable = { rv_seat_p1 = 90 }
+	set_variable = { rv_seat_p2 = 110 }
+	set_variable = { rv_seat_p3 = 70 }
+	set_variable = { rv_seat_p4 = 50 }
+	set_variable = { rv_seat_p5 = 0 }
+	set_variable = { rv_seat_total = 320 }
+	set_variable = { rv_bill_progress = 0 }
+	set_variable = { rv_bill_disrupt1 = 0 }
+	set_variable = { rv_bill_disrupt2 = 0 }
+	set_variable = { rv_bill_disrupt3 = 0 }
+}
+rv_init_parliament_kor = {
+	set_country_flag = rv_parliament_enabled
+	set_variable = { rv_seat_p1 = 100 }
+	set_variable = { rv_seat_p2 = 60 }
+	set_variable = { rv_seat_p3 = 80 }
+	set_variable = { rv_seat_p4 = 80 }
+	set_variable = { rv_seat_p5 = 0 }
+	set_variable = { rv_seat_total = 320 }
+	set_variable = { rv_bill_progress = 0 }
+	set_variable = { rv_bill_disrupt1 = 0 }
+	set_variable = { rv_bill_disrupt2 = 0 }
+	set_variable = { rv_bill_disrupt3 = 0 }
+}
+rv_init_parliament_jap = {
+	set_country_flag = rv_parliament_enabled
+	set_variable = { rv_seat_p1 = 100 }
+	set_variable = { rv_seat_p2 = 60 }
+	set_variable = { rv_seat_p3 = 90 }
+	set_variable = { rv_seat_p4 = 70 }
+	set_variable = { rv_seat_p5 = 0 }
+	set_variable = { rv_seat_total = 320 }
+	set_variable = { rv_bill_progress = 0 }
+	set_variable = { rv_bill_disrupt1 = 0 }
+	set_variable = { rv_bill_disrupt2 = 0 }
+	set_variable = { rv_bill_disrupt3 = 0 }
+}
+
+rv_init_parliament_auto = {
+	if = {
+		limit = { tag = SOV }
+		rv_init_parliament_sov = yes
+	}
+	else_if = {
+		limit = { tag = RVR }
+		rv_init_parliament_rvr = yes
+	}
+	else_if = {
+		limit = { tag = KOR }
+		rv_init_parliament_kor = yes
+	}
+	else_if = {
+		limit = { tag = JAP }
+		rv_init_parliament_jap = yes
+	}
+}
+
+# ===== 기존 중점 completion_reward 에서 호출 =====
+# 예: completion_reward = { rv_start_bill = yes  add_ideas = rv_bill_xxx (통과 시 on_action에서) }
+# 또는 중점 완료 시 법안만 발의, idea는 100% 도달 시
+
+rv_start_bill = {
+	if = {
+		limit = {
+			has_country_flag = rv_parliament_enabled
+			NOT = { has_country_flag = rv_bill_active }
+		}
+		set_country_flag = rv_bill_active
+		clr_country_flag = rv_bill_just_passed
+		clr_country_flag = rv_bill_failed
+		set_variable = { rv_bill_progress = 0 }
+		set_variable = { rv_bill_disrupt1 = 0 }
+		set_variable = { rv_bill_disrupt2 = 0 }
+		set_variable = { rv_bill_disrupt3 = 0 }
+		custom_effect_tooltip = RV_TT_BILL_INTRODUCED
+	}
+}
+
+# 매일/주기적으로 진행 (on_daily 또는 mission)
+rv_bill_tick = {
+	if = {
+		limit = { has_country_flag = rv_bill_active }
+		# 기본 진행
+		add_to_variable = { rv_bill_progress = 2 }
+		# 차질 있으면 감속
+		if = {
+			limit = { check_variable = { rv_bill_disrupt1 > 0 } }
+			subtract_from_variable = { rv_bill_progress = 1 }
+		}
+		if = {
+			limit = { check_variable = { rv_bill_disrupt2 > 0 } }
+			subtract_from_variable = { rv_bill_progress = 1 }
+		}
+		if = {
+			limit = { check_variable = { rv_bill_disrupt3 > 0 } }
+			subtract_from_variable = { rv_bill_progress = 1 }
+		}
+		clamp_variable = {
+			var = rv_bill_progress
+			min = 0
+			max = 100
+		}
+		# 3개 모두 차질 → 취소
+		if = {
+			limit = {
+				check_variable = { rv_bill_disrupt1 > 0 }
+				check_variable = { rv_bill_disrupt2 > 0 }
+				check_variable = { rv_bill_disrupt3 > 0 }
+			}
+			clr_country_flag = rv_bill_active
+			set_country_flag = rv_bill_failed
+			set_variable = { rv_bill_progress = 0 }
+			custom_effect_tooltip = RV_TT_BILL_CANCELLED
+		}
+		# 100 도달 → 통과
+		else_if = {
+			limit = { check_variable = { rv_bill_progress > 99 } }
+			clr_country_flag = rv_bill_active
+			set_country_flag = rv_bill_just_passed
+			set_variable = { rv_bill_progress = 100 }
+			custom_effect_tooltip = RV_TT_BILL_PASSED
+		}
+	}
+}
+
+# 정당 협력: 차질 슬롯 하나 해소
+rv_party_cooperate = {
+	if = {
+		limit = { check_variable = { rv_bill_disrupt3 > 0 } }
+		set_variable = { rv_bill_disrupt3 = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { rv_bill_disrupt2 > 0 } }
+		set_variable = { rv_bill_disrupt2 = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { rv_bill_disrupt1 > 0 } }
+		set_variable = { rv_bill_disrupt1 = 0 }
+	}
+	else = {
+		# 차질 없을 때: 다음 차질 예방 버퍼 (progress 가속)
+		add_to_variable = { rv_bill_progress = 5 }
+		clamp_variable = {
+			var = rv_bill_progress
+			min = 0
+			max = 100
+		}
+	}
+	custom_effect_tooltip = RV_TT_PARTY_COOP
+}
+
+# 랜덤 차질 발생 (법안 진행 중)
+rv_bill_random_disrupt = {
+	if = {
+		limit = {
+			has_country_flag = rv_bill_active
+			NOT = {
+				AND = {
+					check_variable = { rv_bill_disrupt1 > 0 }
+					check_variable = { rv_bill_disrupt2 > 0 }
+					check_variable = { rv_bill_disrupt3 > 0 }
+				}
+			}
+		}
+		random_list = {
+			40 = { } # 무사
+			20 = {
+				if = {
+					limit = { check_variable = { rv_bill_disrupt1 < 1 } }
+					set_variable = { rv_bill_disrupt1 = 1 }
+				}
+			}
+			20 = {
+				if = {
+					limit = { check_variable = { rv_bill_disrupt2 < 1 } }
+					set_variable = { rv_bill_disrupt2 = 1 }
+				}
+			}
+			20 = {
+				if = {
+					limit = { check_variable = { rv_bill_disrupt3 < 1 } }
+					set_variable = { rv_bill_disrupt3 = 1 }
+				}
+			}
+		}
+	}
+}

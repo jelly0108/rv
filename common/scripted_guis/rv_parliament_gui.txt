@@ -1,0 +1,20 @@
+scripted_gui = {
+	rv_parliament_window = {
+		window_name = "rv_parliament_window"
+		context_type = player_context
+		parent_window_token = politics_tab
+
+		visible = {
+			is_ai = no
+			has_country_flag = rv_parliament_enabled
+			NOT = { tag = ASI }
+		}
+
+		effects = {
+			rv_parl_close_click = { }
+		}
+		triggers = {
+			rv_parl_close_click_enabled = { always = yes }
+		}
+	}
+}

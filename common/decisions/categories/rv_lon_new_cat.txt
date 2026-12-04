@@ -1,0 +1,14 @@
+rv_lon_category = {
+	icon = generic_form_nation
+	priority = 190
+	visible = {
+		has_global_flag = rv_lon_active
+		OR = {
+			has_country_flag = rv_lon_member
+			tag = ENG
+			tag = USA
+			tag = FRA
+			tag = ITA
+		}
+	}
+}

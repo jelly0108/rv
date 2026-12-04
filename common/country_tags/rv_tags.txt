@@ -1,0 +1,6 @@
+RVR = "countries/Russian Republic.txt"
+ASI = "countries/Anarchist Siberia.txt"
+NGU = "countries/Beiyang Government.txt"
+GGO = "countries/Guangzhou Government.txt"
+JAR = "countries/Japan Republic.txt"
+JAA = "countries/Japan Military.txt"

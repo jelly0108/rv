@@ -1,0 +1,1 @@
+# HUD opens with politics_tab / diplomacy_tab

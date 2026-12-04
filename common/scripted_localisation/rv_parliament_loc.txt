@@ -1,0 +1,86 @@
+defined_text = {
+	name = RV_PARL_TITLE
+	text = { trigger = { tag = SOV } localization_key = RV_PARL_TITLE_SOV }
+	text = { trigger = { tag = RVR } localization_key = RV_PARL_TITLE_RVR }
+	text = { trigger = { tag = KOR } localization_key = RV_PARL_TITLE_KOR }
+	text = { trigger = { tag = JAP } localization_key = RV_PARL_TITLE_JAP }
+	text = { localization_key = RV_PARL_TITLE_GENERIC }
+}
+defined_text = {
+	name = RV_PARL_SUBTITLE
+	text = { trigger = { tag = SOV } localization_key = RV_PARL_SUB_SOV }
+	text = { trigger = { tag = RVR } localization_key = RV_PARL_SUB_RVR }
+	text = { trigger = { tag = KOR } localization_key = RV_PARL_SUB_KOR }
+	text = { trigger = { tag = JAP } localization_key = RV_PARL_SUB_JAP }
+	text = { localization_key = RV_PARL_SUB_GENERIC }
+}
+defined_text = {
+	name = RV_PARL_P1
+	text = { trigger = { tag = SOV } localization_key = RV_PARL_SOV_P1 }
+	text = { trigger = { tag = RVR } localization_key = RV_PARL_RVR_P1 }
+	text = { trigger = { tag = KOR } localization_key = RV_PARL_KOR_P1 }
+	text = { trigger = { tag = JAP } localization_key = RV_PARL_JAP_P1 }
+	text = { localization_key = RV_PARL_EMPTY }
+}
+defined_text = {
+	name = RV_PARL_P2
+	text = { trigger = { tag = SOV } localization_key = RV_PARL_SOV_P2 }
+	text = { trigger = { tag = RVR } localization_key = RV_PARL_RVR_P2 }
+	text = { trigger = { tag = KOR } localization_key = RV_PARL_KOR_P2 }
+	text = { trigger = { tag = JAP } localization_key = RV_PARL_JAP_P2 }
+	text = { localization_key = RV_PARL_EMPTY }
+}
+defined_text = {
+	name = RV_PARL_P3
+	text = { trigger = { tag = SOV } localization_key = RV_PARL_SOV_P3 }
+	text = { trigger = { tag = RVR } localization_key = RV_PARL_RVR_P3 }
+	text = { trigger = { tag = KOR } localization_key = RV_PARL_KOR_P3 }
+	text = { trigger = { tag = JAP } localization_key = RV_PARL_JAP_P3 }
+	text = { localization_key = RV_PARL_EMPTY }
+}
+defined_text = {
+	name = RV_PARL_P4
+	text = { trigger = { tag = SOV } localization_key = RV_PARL_SOV_P4 }
+	text = { trigger = { tag = RVR } localization_key = RV_PARL_RVR_P4 }
+	text = { trigger = { tag = KOR } localization_key = RV_PARL_KOR_P4 }
+	text = { trigger = { tag = JAP } localization_key = RV_PARL_JAP_P4 }
+	text = { localization_key = RV_PARL_EMPTY }
+}
+defined_text = {
+	name = RV_PARL_BILL_STATUS
+	text = {
+		trigger = { has_country_flag = rv_bill_active }
+		localization_key = RV_PARL_BILL_ACTIVE
+	}
+	text = {
+		trigger = { has_country_flag = rv_bill_just_passed }
+		localization_key = RV_PARL_BILL_PASSED_MSG
+	}
+	text = {
+		trigger = { has_country_flag = rv_bill_failed }
+		localization_key = RV_PARL_BILL_FAILED_MSG
+	}
+	text = {
+		localization_key = RV_PARL_BILL_NONE
+	}
+}
+defined_text = {
+	name = RV_PARL_BILL_PROGRESS
+	text = {
+		trigger = { has_country_flag = rv_bill_active }
+		localization_key = RV_PARL_BILL_PROGRESS_NUM
+	}
+	text = {
+		localization_key = RV_PARL_EMPTY
+	}
+}
+defined_text = {
+	name = RV_PARL_DISRUPT
+	text = {
+		trigger = { has_country_flag = rv_bill_active }
+		localization_key = RV_PARL_DISRUPT_STATUS
+	}
+	text = {
+		localization_key = RV_PARL_EMPTY
+	}
+}

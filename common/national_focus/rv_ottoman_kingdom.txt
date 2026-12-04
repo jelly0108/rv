@@ -1,0 +1,200 @@
+focus_tree = {
+	id = rv_ottoman_kingdom_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = TUR
+		}
+	}
+	default = no
+
+	# 1. 몰락
+	focus = {
+		id = TUR_collapse
+		icon = GFX_goal_generic_territory_or_war
+		x = 8
+		y = 0
+		cost = 8
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = -0.10
+			add_war_support = -0.05
+			add_political_power = 25
+			custom_effect_tooltip = TUR_tt_collapse
+		}
+	}
+
+	# 2. 독립전쟁의 실패
+	focus = {
+		id = TUR_failed_independence_war
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = TUR_collapse }
+		x = 8
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_stability = -0.08
+			add_war_support = 0.05
+			army_experience = 15
+			set_country_flag = TUR_independence_failed
+		}
+	}
+
+	# 3a. 영국 타도 (배타)
+	focus = {
+		id = TUR_overthrow_britain
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TUR_failed_independence_war }
+		mutually_exclusive = { focus = TUR_continue_british_alliance }
+		x = 5
+		y = 2
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.10
+			add_opinion_modifier = {
+				target = ENG
+				modifier = large_decrease
+			}
+			ENG = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = large_decrease
+				}
+			}
+			set_country_flag = TUR_anti_british
+			custom_effect_tooltip = TUR_tt_overthrow_britain
+		}
+	}
+
+	# 3b. 영국 동맹 지속 (배타)
+	focus = {
+		id = TUR_continue_british_alliance
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = TUR_failed_independence_war }
+		mutually_exclusive = { focus = TUR_overthrow_britain }
+		x = 11
+		y = 2
+		cost = 10
+		completion_reward = {
+			add_stability = 0.05
+			add_opinion_modifier = {
+				target = ENG
+				modifier = large_increase
+			}
+			ENG = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = large_increase
+				}
+			}
+			set_country_flag = TUR_pro_british
+			custom_effect_tooltip = TUR_tt_british_alliance
+		}
+	}
+
+	# 4. 독립 투쟁 (둘 중 하나)
+	focus = {
+		id = TUR_independence_struggle
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = {
+			focus = TUR_overthrow_britain
+			focus = TUR_continue_british_alliance
+		}
+		x = 8
+		y = 3
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.08
+			add_political_power = 75
+			army_experience = 25
+			set_country_flag = TUR_struggle_begun
+		}
+	}
+
+	# 5a. 쿠르드 분쟁
+	focus = {
+		id = TUR_kurdish_conflict
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TUR_independence_struggle }
+		x = 4
+		y = 4
+		cost = 8
+		completion_reward = {
+			set_country_flag = TUR_kurdish_conflict_done
+			country_event = { id = rv_tur.1 days = 2 }
+			custom_effect_tooltip = TUR_tt_kurdish_conflict
+		}
+	}
+
+	# 5b. 프랑스는 철수해라
+	focus = {
+		id = TUR_france_withdraw
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = TUR_independence_struggle }
+		x = 8
+		y = 4
+		cost = 8
+		completion_reward = {
+			set_country_flag = TUR_france_demand_done
+			FRA = {
+				country_event = { id = rv_tur.2 days = 3 }
+			}
+			custom_effect_tooltip = TUR_tt_france_withdraw
+		}
+	}
+
+	# 5c. 앙카라 사업 발전
+	focus = {
+		id = TUR_ankara_development
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = TUR_independence_struggle }
+		x = 12
+		y = 4
+		cost = 10
+		completion_reward = {
+			set_country_flag = TUR_ankara_dev_done
+			49 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 50
+		}
+	}
+
+	# 6. 그리스와의 전쟁 (세 중점 모두)
+	focus = {
+		id = TUR_war_with_greece
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TUR_kurdish_conflict }
+		prerequisite = { focus = TUR_france_withdraw }
+		prerequisite = { focus = TUR_ankara_development }
+		x = 8
+		y = 5
+		cost = 10
+		completion_reward = {
+			if = {
+				limit = { country_exists = GRE }
+				create_wargoal = {
+					type = annex_everything
+					target = GRE
+				}
+				declare_war_on = {
+					target = GRE
+					type = annex_everything
+				}
+			}
+			add_war_support = 0.10
+			custom_effect_tooltip = TUR_tt_war_greece
+		}
+	}
+}

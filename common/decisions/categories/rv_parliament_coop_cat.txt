@@ -1,0 +1,13 @@
+rv_parliament_coop_category = {
+	icon = generic_political_actions
+	priority = 200
+	visible = {
+		has_country_flag = rv_parliament_enabled
+		OR = {
+			tag = RVR
+			tag = SOV
+			tag = KOR
+			tag = JAP
+		}
+	}
+}

@@ -1,0 +1,35 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = SOV
+						tag = RVR
+						tag = KOR
+						tag = JAP
+					}
+				}
+				rv_init_parliament_auto = yes
+			}
+		}
+	}
+
+	# 매일 법안 진행 + 가끔 차질
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = rv_parliament_enabled
+					has_country_flag = rv_bill_active
+				}
+				rv_bill_tick = yes
+				# 약 15% 확률로 차질 시도
+				random = {
+					chance = 15
+					rv_bill_random_disrupt = yes
+				}
+			}
+		}
+	}
+}

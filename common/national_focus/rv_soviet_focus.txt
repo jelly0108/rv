@@ -1,0 +1,557 @@
+focus_tree = {
+	id = rv_soviet_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SOV
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 2000 }
+
+	# ========== 초반 (이벤트 해금) ==========
+	focus = {
+		id = SOV_after_armistice
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 0
+		cost = 0
+		available = { has_country_flag = sov_armistice_done }
+		completion_reward = { add_political_power = 25 }
+	}
+
+	focus = {
+		id = SOV_lenin_dies
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = SOV_after_armistice }
+		x = 10
+		y = 1
+		cost = 0
+		available = { has_country_flag = sov_lenin_dead }
+		completion_reward = {
+			custom_effect_tooltip = SOV_tt_lenin_dead
+		}
+	}
+
+	focus = {
+		id = SOV_red_army
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = SOV_after_armistice }
+		x = 8
+		y = 1
+		cost = 10
+		completion_reward = {
+			army_experience = 50
+			add_manpower = 75000
+		}
+	}
+
+	focus = {
+		id = SOV_molotov_pact
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = SOV_after_armistice }
+		x = 12
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = SOV_tt_mrp
+		}
+	}
+
+	focus = {
+		id = SOV_emergency_gov
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = SOV_lenin_dies }
+		x = 10
+		y = 2
+		cost = 0
+		available = { has_country_flag = sov_emergency_gov }
+		completion_reward = { add_stability = -0.05 }
+	}
+
+	focus = {
+		id = SOV_recovery_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_emergency_gov }
+		x = 10
+		y = 3
+		cost = 0
+		available = { has_country_flag = sov_recovery_plan }
+		completion_reward = { add_political_power = 50 }
+	}
+
+	# 초반 핵심: 트로츠키 봉기 (트로츠키 vs 스탈린)
+	focus = {
+		id = SOV_trotsky_uprising
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = SOV_recovery_plan }
+		x = 10
+		y = 4
+		cost = 0
+		available = { has_country_flag = sov_trotsky_uprising }
+		completion_reward = {
+			custom_effect_tooltip = SOV_tt_trotsky_vs_stalin
+		}
+	}
+
+	# ========== 트로츠키 승리 (내전 후 통일) ==========
+	focus = {
+		id = SOV_trotsky_gov
+		icon = GFX_goal_generic_national_unity
+		x = 4
+		y = 6
+		cost = 0
+		available = {
+			has_country_flag = sov_play_trotsky
+			has_country_flag = sov_civil_war_over
+			has_war = no
+		}
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = SOV_tt_unified_trotsky
+		}
+	}
+
+	focus = {
+		id = SOV_permanent_revolution_win
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SOV_trotsky_gov }
+		x = 4
+		y = 7
+		cost = 10
+		available = { has_war = no }
+		completion_reward = {
+			add_stability = 0.05
+			set_country_flag = sov_post_unification_tree
+		}
+	}
+
+	# 통일 이후: 트로츠키파 정치 루트 / 붉은군대 쿠데타 (내전 아님)
+	focus = {
+		id = SOV_trotsky_faction
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = SOV_permanent_revolution_win }
+		mutually_exclusive = { focus = SOV_red_army_coup_path }
+		x = 2
+		y = 8
+		cost = 10
+		completion_reward = { add_political_power = 50 }
+	}
+
+	# 쿠데타 루트 — 통일 이후, 내전 아님
+	focus = {
+		id = SOV_red_army_coup_path
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = SOV_permanent_revolution_win }
+		mutually_exclusive = { focus = SOV_trotsky_faction }
+		x = 6
+		y = 8
+		cost = 10
+		available = {
+			has_war = no
+			has_country_flag = sov_civil_war_over
+		}
+		completion_reward = {
+			custom_effect_tooltip = SOV_tt_coup_not_civil
+			set_country_flag = sov_army_plotting
+		}
+	}
+
+	focus = {
+		id = SOV_suppress_red_army
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = SOV_trotsky_faction }
+		x = 2
+		y = 9
+		cost = 10
+		completion_reward = { add_stability = 0.05 }
+	}
+
+	focus = {
+		id = SOV_peoples_federation
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SOV_suppress_red_army }
+		x = 2
+		y = 10
+		cost = 10
+		completion_reward = {
+			set_cosmetic_tag = SOV_peoples_federation
+			custom_effect_tooltip = SOV_tt_peoples_fed
+		}
+	}
+
+	focus = {
+		id = SOV_fortify_leningrad
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = SOV_peoples_federation }
+		x = 0
+		y = 11
+		cost = 10
+		completion_reward = {
+			195 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+					province = 3151
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_popular_front
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = SOV_peoples_federation }
+		x = 2
+		y = 11
+		cost = 10
+		completion_reward = {
+			create_faction = peoples_front
+			custom_effect_tooltip = SOV_tt_pop_front
+		}
+	}
+
+	focus = {
+		id = SOV_trotsky_secretary
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SOV_fortify_leningrad focus = SOV_popular_front }
+		x = 2
+		y = 12
+		cost = 10
+		completion_reward = { add_political_power = 100 }
+	}
+
+	focus = {
+		id = SOV_media_control
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = SOV_trotsky_secretary }
+		x = 2
+		y = 13
+		cost = 10
+		completion_reward = { add_stability = 0.05 }
+	}
+
+	focus = {
+		id = SOV_political_coop
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SOV_media_control }
+		x = 1
+		y = 14
+		cost = 10
+		completion_reward = { add_political_power = 50 }
+	}
+
+	focus = {
+		id = SOV_perm_rev_doctrine
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SOV_media_control }
+		x = 3
+		y = 14
+		cost = 10
+		completion_reward = { add_war_support = 0.05 }
+	}
+
+	focus = {
+		id = SOV_east_west_war_prep
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SOV_political_coop }
+		prerequisite = { focus = SOV_perm_rev_doctrine }
+		x = 2
+		y = 15
+		cost = 10
+		completion_reward = { add_war_support = 0.10 }
+	}
+
+	focus = {
+		id = SOV_winter_war_trotsky
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SOV_east_west_war_prep }
+		x = 1
+		y = 16
+		cost = 10
+		completion_reward = {
+			create_wargoal = { type = take_state target = FIN }
+		}
+	}
+
+	focus = {
+		id = SOV_war_with_russia_trotsky
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SOV_east_west_war_prep }
+		x = 3
+		y = 16
+		cost = 10
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = RVR }
+		}
+	}
+
+	# ----- 통일 이후 쿠데타 (투하체프스키) — 내전 아님 -----
+	focus = {
+		id = SOV_red_coup
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = SOV_red_army_coup_path }
+		x = 6
+		y = 9
+		cost = 10
+		available = { has_war = no }
+		completion_reward = {
+			set_country_flag = sov_tukhachevsky_leader
+			add_stability = -0.10
+			custom_effect_tooltip = SOV_tt_tukhachevsky_coup
+		}
+	}
+
+	focus = {
+		id = SOV_legion_state
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = SOV_red_coup }
+		x = 6
+		y = 10
+		cost = 10
+		completion_reward = {
+			set_cosmetic_tag = SOV_legion_state
+			set_country_flag = sov_legion_unlocked
+		}
+	}
+
+	focus = {
+		id = SOV_red_napoleon
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SOV_legion_state }
+		x = 6
+		y = 11
+		cost = 10
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = SOV_legion_expand
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_red_napoleon }
+		x = 6
+		y = 12
+		cost = 10
+		completion_reward = { add_manpower = 100000 }
+	}
+
+	focus = {
+		id = SOV_romania_main
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = SOV_legion_expand }
+		mutually_exclusive = { focus = SOV_russia_main }
+		x = 4
+		y = 13
+		cost = 10
+		completion_reward = { add_war_support = 0.05 }
+	}
+
+	focus = {
+		id = SOV_russia_main
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SOV_legion_expand }
+		mutually_exclusive = { focus = SOV_romania_main }
+		x = 8
+		y = 13
+		cost = 10
+		completion_reward = { add_war_support = 0.05 }
+	}
+
+	focus = {
+		id = SOV_iron_guard_deal
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = SOV_romania_main }
+		x = 4
+		y = 14
+		cost = 10
+		completion_reward = {
+			ROM = {
+				set_politics = { ruling_party = fascism elections_allowed = no }
+				add_popularity = { ideology = fascism popularity = 0.50 }
+			}
+			create_faction = russo_romanian_legion
+			add_to_faction = ROM
+			custom_effect_tooltip = SOV_tt_iron_guard
+		}
+	}
+
+	focus = {
+		id = SOV_prep_japan_legion
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_russia_main }
+		x = 7
+		y = 14
+		cost = 10
+		completion_reward = {
+			add_timed_idea = { idea = SOV_japan_prep days = 365 }
+		}
+	}
+
+	focus = {
+		id = SOV_invade_russia
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SOV_russia_main }
+		x = 9
+		y = 14
+		cost = 10
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = RVR }
+		}
+	}
+
+	# ========== 스탈린 승리 (내전 후 통일) ==========
+	focus = {
+		id = SOV_stalin_gov
+		icon = GFX_goal_support_communism
+		x = 16
+		y = 6
+		cost = 0
+		available = {
+			has_country_flag = sov_play_stalin
+			has_country_flag = sov_civil_war_over
+			has_war = no
+		}
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = SOV_tt_unified_stalin
+		}
+	}
+
+	focus = {
+		id = SOV_purge_trotskyites
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = SOV_stalin_gov }
+		x = 16
+		y = 7
+		cost = 10
+		completion_reward = {
+			add_stability = -0.05
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = SOV_terror
+		icon = GFX_goal_generic_secret_police
+		prerequisite = { focus = SOV_purge_trotskyites }
+		x = 14
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_stability = -0.03
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SOV_nkvd
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = SOV_purge_trotskyites }
+		x = 16
+		y = 8
+		cost = 10
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				create_intelligence_agency = yes
+			}
+			add_ideas = SOV_nkvd_idea
+		}
+	}
+
+	focus = {
+		id = SOV_absolute_power
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SOV_purge_trotskyites }
+		x = 18
+		y = 8
+		cost = 10
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SOV_winter_war_stalin
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SOV_terror }
+		prerequisite = { focus = SOV_nkvd }
+		prerequisite = { focus = SOV_absolute_power }
+		x = 16
+		y = 9
+		cost = 10
+		completion_reward = {
+			create_wargoal = { type = take_state target = FIN }
+		}
+	}
+
+	focus = {
+		id = SOV_demand_bessarabia
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = SOV_winter_war_stalin }
+		x = 16
+		y = 10
+		cost = 10
+		completion_reward = {
+			ROM = { country_event = { id = rv_soviet.10 hours = 6 } }
+		}
+	}
+	# ========== 공통: 독-프 전쟁 시 우크라이나 침공 ==========
+	focus = {
+		id = SOV_invade_ukraine
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 10
+		y = 18
+		cost = 10
+		available = {
+			OR = {
+				AND = {
+					GER = { has_war_with = FRA }
+				}
+				AND = {
+					FRA = { has_war_with = GER }
+				}
+			}
+			has_country_flag = sov_civil_war_over
+			has_war = no
+			NOT = { has_war_with = UKR }
+		}
+		bypass = {
+			OR = {
+				has_war_with = UKR
+				UKR = { exists = no }
+				owns_state = 202
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = UKR }
+				create_wargoal = {
+					type = annex_everything
+					target = UKR
+				}
+			}
+			else = {
+				# 우크라이나 핵심주 주장
+				add_state_claim = 202
+				add_state_claim = 203
+				add_state_claim = 221
+				add_state_claim = 226
+				add_state_claim = 227
+				add_state_claim = 228
+			}
+			add_war_support = 0.05
+			custom_effect_tooltip = SOV_tt_invade_ukraine
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+
+}
